@@ -1,0 +1,1738 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>PMEC Placement Cell - Career Portal</title>
+  <link rel="stylesheet" href="css/styles_v2.css">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Outfit:wght@500;600;700;800&display=swap" rel="stylesheet">
+</head>
+<body>
+  <!-- Decorative Glow Circles -->
+  <div class="bg-gradient-glow"></div>
+  <div class="bg-gradient-glow-2"></div>
+
+  <div class="app-container">
+    
+    <!-- Sidebar Navigation -->
+    <aside class="sidebar">
+      <div>
+        <div class="logo-section">
+          <div class="logo-icon">P</div>
+          <div style="display: flex; flex-direction: column;">
+            <span class="logo-text" style="font-family: 'Outfit', sans-serif; font-size: 1.15rem; font-weight: 800; tracking: -0.5px;">PMEC CELL</span>
+            <span style="font-size: 0.6rem; color: var(--text-muted); font-weight: 600;">Govt. Engineering College</span>
+          </div>
+        </div>
+        
+        <!-- Back to Guest Home (Visible to logged-in users) -->
+        <div id="back-to-guest-home-container" style="padding: 0 1rem; margin-bottom: 0.75rem; display: none;">
+          <button id="global-exit-to-guest-btn" class="btn btn-secondary btn-small" style="width: 100%; display: flex; align-items: center; justify-content: center; gap: 0.5rem; background: rgba(255, 255, 255, 0.05); border: 1px solid rgba(255, 255, 255, 0.08); color: var(--text-secondary); font-weight: 600; padding: 0.6rem; border-radius: 8px;" onclick="if(window.switchRole) { window.switchRole('guest'); }">
+            <span>↩</span> Back to Guest Home
+          </button>
+        </div>
+
+        <!-- 1. PUBLIC GUEST NAVIGATION MENU -->
+        <nav id="nav-guest" class="nav-menu">
+          <div class="nav-group-title">Public Portal</div>
+          <a class="nav-item active" data-panel="guest-home">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"></path><polyline points="9 22 9 12 15 12 15 22"></polyline></svg>
+            Home Page
+          </a>
+          <a class="nav-item" data-panel="shared-jobs">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="7" width="20" height="14" rx="2" ry="2"></rect><path d="M16 21V5a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v16"></path></svg>
+            Jobs Board
+          </a>
+          <a class="nav-item" data-panel="shared-companies">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 19a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h5l2 3h9a2 2 0 0 1 2 2z"></path></svg>
+            Companies Catalog
+          </a>
+          <a class="nav-item" data-panel="guest-stats">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="18" y1="20" x2="18" y2="10"></line><line x1="12" y1="20" x2="12" y2="4"></line><line x1="6" y1="20" x2="6" y2="14"></line></svg>
+            Placement Stats
+          </a>
+          <a class="nav-item" data-panel="guest-training">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"></path><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"></path></svg>
+            Training Materials
+          </a>
+          <a class="nav-item" data-panel="guest-contact">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"></path></svg>
+            Contact TPO
+          </a>
+        </nav>
+
+        <!-- 2. STUDENT NAVIGATION MENU -->
+        <nav id="nav-student" class="nav-menu" style="display: none;">
+          <div class="nav-group-title">Student Workspace</div>
+          <a class="nav-item active" data-panel="student-dashboard">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"></path></svg>
+            Student Dashboard
+          </a>
+          <a class="nav-item" data-panel="shared-jobs">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="7" width="20" height="14" rx="2" ry="2"></rect><path d="M16 21V5a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v16"></path></svg>
+            Explore Jobs
+          </a>
+          <a class="nav-item" data-panel="shared-companies">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 19a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h5l2 3h9a2 2 0 0 1 2 2z"></path></svg>
+            Companies Catalog
+          </a>
+          <a class="nav-item" data-panel="student-profile">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"></path><circle cx="12" cy="7" r="4"></circle></svg>
+            My Profile
+          </a>
+          <a class="nav-item" data-panel="student-resumes">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"></path><polyline points="14 2 14 8 20 8"></polyline><line x1="16" y1="13" x2="8" y2="13"></line></svg>
+            Resume Builder
+          </a>
+          <a class="nav-item" data-panel="student-prep">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="22 12 18 12 15 21 9 3 6 12 2 12"></polyline></svg>
+            Interview Prep
+          </a>
+          <a class="nav-item" data-panel="student-forum">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"></path></svg>
+            Discussion Forum
+          </a>
+          <a class="nav-item" data-panel="student-calendar">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="4" width="18" height="18" rx="2" ry="2"></rect><line x1="16" y1="2" x2="16" y2="6"></line><line x1="8" y1="2" x2="8" y2="6"></line><line x1="3" y1="10" x2="21" y2="10"></line></svg>
+            Drive Calendar
+          </a>
+        </nav>
+
+        <!-- 3. RECRUITER NAVIGATION MENU -->
+        <nav id="nav-recruiter" class="nav-menu" style="display: none;">
+          <div class="nav-group-title">Recruiter Workspace</div>
+          <a class="nav-item active" data-panel="recruiter-profile">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"></path></svg>
+            Company Profile
+          </a>
+          <a class="nav-item" data-panel="recruiter-candidates">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"></path><circle cx="9" cy="7" r="4"></circle><path d="M23 21v-2a4 4 0 0 0-3-3.87"></path><path d="M16 3.13a4 4 0 0 1 0 7.75"></path></svg>
+            Candidate Pipeline
+          </a>
+          <a class="nav-item" data-panel="recruiter-post">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="12" y1="5" x2="12" y2="19"></line><line x1="5" y1="12" x2="19" y2="12"></line></svg>
+            Post Job Openings
+          </a>
+        </nav>
+
+        <!-- 4. TPO NAVIGATION MENU -->
+        <nav id="nav-tpo" class="nav-menu" style="display: none;">
+          <div class="nav-group-title">Officer Workspace</div>
+          <a class="nav-item active" data-panel="tpo-approvals">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"></path><polyline points="22 4 12 14.01 9 11.01"></polyline></svg>
+            Student Approvals
+          </a>
+          <a class="nav-item" data-panel="tpo-drives">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="4" width="18" height="18" rx="2" ry="2"></rect><line x1="3" y1="10" x2="21" y2="10"></line></svg>
+            Add Placement Drive
+          </a>
+          <a class="nav-item" data-panel="tpo-reports">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"></path><polyline points="14 2 14 8 20 8"></polyline></svg>
+            Generate Reports
+          </a>
+        </nav>
+
+        <!-- 5. ADMIN NAVIGATION MENU -->
+        <nav id="nav-admin" class="nav-menu" style="display: none;">
+          <div class="nav-group-title">Admin Dashboard</div>
+          <a class="nav-item active" data-panel="admin-users">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M17 21v-2a4 4 0 0 0-3-3.87"></path><path d="M16 3.13a4 4 0 0 1 0 7.75"></path></svg>
+            Manage Records
+          </a>
+          <a class="nav-item" data-panel="admin-db">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 16V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16z"></path></svg>
+            Backup & Database
+          </a>
+        </nav>
+      </div>
+
+      <!-- Sidebar Footer Settings -->
+      <div class="sidebar-footer">
+        <div class="user-profile-badge">
+          <div class="user-avatar" id="profile-avatar">PM</div>
+          <div class="user-info">
+            <span class="user-name" id="profile-name">Guest Profile</span>
+            <span class="user-role" id="profile-role">Visitor</span>
+          </div>
+        </div>
+        <div style="display: flex; gap: 0.5rem; width: 100%;">
+          <button class="theme-toggle-btn" id="theme-toggle" title="Toggle Theme" style="flex: 1;">
+            <svg class="sun-icon" style="display: none;" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="5"></circle><line x1="12" y1="1" x2="12" y2="3"></line><line x1="12" y1="21" x2="12" y2="23"></line></svg>
+            <svg class="moon-icon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path></svg>
+          </button>
+        </div>
+      </div>
+    </aside>
+
+    <!-- Main Content Area -->
+    <main class="main-wrapper">
+      
+      <!-- Top header with controls -->
+      <header class="top-header">
+        <div class="search-bar-container" id="global-search-container" style="visibility: hidden;">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="8"></circle><line x1="21" y1="21" x2="16.65" y2="16.65"></line></svg>
+          <input type="text" class="search-input" id="search-bar" placeholder="Search jobs, companies, skills...">
+        </div>
+        <div class="header-actions">
+          <div class="role-switcher" style="display: flex; align-items: center; gap: 0.5rem;">
+            <span style="font-size: 0.75rem; color: var(--text-secondary); font-weight: 600;">ACTIVE ROLE:</span>
+            <select class="form-select" id="role-select-box" style="width: auto; margin: 0; padding: 0.4rem 1.5rem 0.4rem 0.75rem; border-radius: 8px;">
+              <option value="guest" selected>Public Guest</option>
+              <option value="student">Student Portal</option>
+              <option value="recruiter">Recruiter Portal</option>
+              <option value="tpo">Placement Officer (TPO)</option>
+              <option value="admin">Administrator Panel</option>
+            </select>
+          </div>
+        </div>
+      </header>
+
+      <!-- Dashboard dynamic content -->
+      <div class="dashboard-content">
+
+        <!-- ==================== GUEST ROLE PANELS ==================== -->
+        
+        <!-- PANEL: GUEST HOME PAGE -->
+        <section id="panel-guest-home" class="panel active">
+          <!-- Hero Section -->
+          <div class="hero-section" style="background: linear-gradient(135deg, rgba(29, 78, 216, 0.15) 0%, rgba(109, 40, 217, 0.15) 100%); border-radius: 20px; padding: 3.5rem 2rem; border: var(--glass-border); margin-bottom: 2rem; text-align: center; position: relative; overflow: hidden;">
+            <span style="font-size: 0.8rem; font-weight: 700; letter-spacing: 0.15em; text-transform: uppercase; color: var(--accent-primary); display: block; margin-bottom: 0.75rem;">Training & Placement Cell - PMEC</span>
+            <h1 style="font-family: 'Outfit', sans-serif; font-size: 3rem; font-weight: 800; line-height: 1.15; margin-bottom: 1rem; color: var(--text-primary);">Your Career Starts Here</h1>
+            <p style="color: var(--text-secondary); max-width: 600px; margin: 0 auto 2rem auto; font-size: 1.05rem;">Empowering students of Parala Maharaja Engineering College, Berhampur with top-tier career placements, industrial internships, and skill training.</p>
+            <div style="display: flex; gap: 1rem; justify-content: center;">
+              <button class="btn btn-primary" id="hero-search-jobs-btn" onclick="if(window.switchPanel) { window.switchPanel('shared-jobs'); }">Search Placement Jobs</button>
+              <button class="btn btn-secondary" id="hero-portal-login-btn" onclick="if(window.switchRole) { window.switchRole('student'); }">Register / Login Portal</button>
+            </div>
+          </div>
+
+          <!-- Statistics Counters Row -->
+          <div class="stats-grid" style="margin-bottom: 2.5rem;">
+            <div class="stat-card">
+              <span class="stat-value" id="pub-stat-placed">420+</span>
+              <span class="stat-label">Students Placed (2025-26)</span>
+            </div>
+            <div class="stat-card">
+              <span class="stat-value" id="pub-stat-companies">85+</span>
+              <span class="stat-label">Companies Visited</span>
+            </div>
+            <div class="stat-card">
+              <span class="stat-value" id="pub-stat-highest">₹18.0 LPA</span>
+              <span class="stat-label">Highest Package Offered</span>
+            </div>
+            <div class="stat-card">
+              <span class="stat-value" id="pub-stat-avg">₹6.8 LPA</span>
+              <span class="stat-label">Average Package</span>
+            </div>
+          </div>
+
+          <!-- Dynamic Drive Events Info -->
+          <h2 style="font-family: 'Outfit', sans-serif; font-size: 1.5rem; margin-bottom: 1rem; display: flex; align-items: center; gap: 0.5rem;">
+            <span style="color: var(--accent-secondary)">⚡</span> Upcoming Placement Drives
+          </h2>
+          <div class="jobs-list-container" id="pub-upcoming-drives" style="margin-bottom: 3rem; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));">
+            <!-- Driven programmatically from SEED_EVENTS -->
+          </div>
+
+          <!-- Top Recruiters -->
+          <div style="margin-bottom: 3rem; text-align: center;">
+            <h2 style="font-family: 'Outfit', sans-serif; font-size: 1.4rem; color: var(--text-secondary); margin-bottom: 1.5rem;">Our Major Recruiting Partners</h2>
+            <div style="display: flex; flex-wrap: wrap; justify-content: center; gap: 1.5rem; opacity: 0.75;">
+              <span style="font-weight: 800; font-size: 1.25rem; padding: 0.5rem 1.5rem; background: rgba(255,255,255,0.03); border: var(--glass-border); border-radius: 8px; color: #fff;">Reliance Jio</span>
+              <span style="font-weight: 800; font-size: 1.25rem; padding: 0.5rem 1.5rem; background: rgba(255,255,255,0.03); border: var(--glass-border); border-radius: 8px; color: #fff;">Tata Steel</span>
+              <span style="font-weight: 800; font-size: 1.25rem; padding: 0.5rem 1.5rem; background: rgba(255,255,255,0.03); border: var(--glass-border); border-radius: 8px; color: #fff;">L&T Heavy</span>
+              <span style="font-weight: 800; font-size: 1.25rem; padding: 0.5rem 1.5rem; background: rgba(255,255,255,0.03); border: var(--glass-border); border-radius: 8px; color: #fff;">Infosys</span>
+              <span style="font-weight: 800; font-size: 1.25rem; padding: 0.5rem 1.5rem; background: rgba(255,255,255,0.03); border: var(--glass-border); border-radius: 8px; color: #fff;">Wipro</span>
+              <span style="font-weight: 800; font-size: 1.25rem; padding: 0.5rem 1.5rem; background: rgba(255,255,255,0.03); border: var(--glass-border); border-radius: 8px; color: #fff;">TCS</span>
+            </div>
+          </div>
+
+          <!-- Student Success Stories -->
+          <h2 style="font-family: 'Outfit', sans-serif; font-size: 1.5rem; margin-bottom: 1rem; display: flex; align-items: center; gap: 0.5rem;">
+            <span style="color: var(--accent-success)">🏆</span> Student Success Stories
+          </h2>
+          <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 1.5rem; margin-bottom: 3rem;">
+            <div class="stat-card" style="align-items: flex-start; text-align: left; background: var(--bg-card); padding: 1.5rem;">
+              <div style="display: flex; align-items: center; gap: 0.75rem; margin-bottom: 0.75rem;">
+                <div style="width: 40px; height: 40px; border-radius: 50%; background: linear-gradient(135deg, #a855f7 0%, #ec4899 100%); display: flex; align-items: center; justify-content: center; font-weight: bold; color: white;">PS</div>
+                <div>
+                  <h4 style="color: var(--text-primary); margin: 0; font-size: 0.95rem;">Priyanka Sahu</h4>
+                  <span style="font-size: 0.75rem; color: var(--text-muted);">CSE (Batch of 2026)</span>
+                </div>
+              </div>
+              <p style="font-size: 0.85rem; color: var(--text-secondary); line-height: 1.5; font-style: italic;">"The placement cell aptitude training and programming quizzes helped me crack AWS interviews. Re-solving mock questions on this portal gave me the confidence I needed."</p>
+              <strong style="color: var(--accent-success); font-size: 0.8rem; margin-top: 1rem; display: block;">Placed at AWS: ₹12.0 LPA</strong>
+            </div>
+
+            <div class="stat-card" style="align-items: flex-start; text-align: left; background: var(--bg-card); padding: 1.5rem;">
+              <div style="display: flex; align-items: center; gap: 0.75rem; margin-bottom: 0.75rem;">
+                <div style="width: 40px; height: 40px; border-radius: 50%; background: linear-gradient(135deg, #3b82f6 0%, #10b981 100%); display: flex; align-items: center; justify-content: center; font-weight: bold; color: white;">RD</div>
+                <div>
+                  <h4 style="color: var(--text-primary); margin: 0; font-size: 0.95rem;">Rahul Dash</h4>
+                  <span style="font-size: 0.75rem; color: var(--text-muted);">MME (Batch of 2025)</span>
+                </div>
+              </div>
+              <p style="font-size: 0.85rem; color: var(--text-secondary); line-height: 1.5; font-style: italic;">"For non-IT core students, finding opportunities was tough. Thanks to the portal, we had direct access to core roles. I applied to Tata Steel and got placed!"</p>
+              <strong style="color: var(--accent-success); font-size: 0.8rem; margin-top: 1rem; display: block;">Placed at Tata Steel: ₹9.5 LPA</strong>
+            </div>
+          </div>
+
+          <!-- Footer details -->
+          <footer style="border-top: 1px solid var(--border-color); padding: 2rem 0; margin-top: 4rem; text-align: center; color: var(--text-muted); font-size: 0.8rem;">
+            <p><strong>Training & Placement Cell, Parala Maharaja Engineering College (PMEC)</strong></p>
+            <p>Sitalapalli, Berhampur, Odisha - 761003</p>
+            <p>Email: tpo@pmec.ac.in | Phone: +91 680 2280123</p>
+            <div style="display: flex; justify-content: center; gap: 1rem; margin-top: 1rem;">
+              <a href="#" style="color: var(--text-muted);">LinkedIn</a> | <a href="#" style="color: var(--text-muted);">Twitter</a> | <a href="#" style="color: var(--text-muted);">PMEC Official Website</a>
+            </div>
+          </footer>
+        </section>
+
+        <!-- PANEL: SHARED JOBS BOARD -->
+        <section id="panel-shared-jobs" class="panel">
+          <div class="section-header">
+            <div>
+              <h1 class="section-title">Open Campus Positions</h1>
+              <p class="section-subtitle">Browse, search, and apply to campus placement vacancies and qualifications.</p>
+            </div>
+          </div>
+          <!-- Shared filters display -->
+          <div class="filter-row">
+            <select class="filter-select" id="pub-filter-type">
+              <option value="">All Job Types</option>
+              <option value="Full-time">Full-time</option>
+              <option value="Internship">Internship</option>
+              <option value="Remote">Remote</option>
+            </select>
+            <select class="filter-select" id="pub-filter-dept">
+              <option value="">All Departments</option>
+              <option value="Computer Science and Engineering">CSE</option>
+              <option value="Electronics and Telecommunication Engineering">ETC</option>
+              <option value="Electrical Engineering">Electrical Eng.</option>
+              <option value="Mechanical Engineering">Mechanical Eng.</option>
+              <option value="Civil Engineering">Civil Eng.</option>
+              <option value="Automobile Engineering">Automobile Eng.</option>
+              <option value="Chemical Engineering">Chemical Eng.</option>
+              <option value="Metallurgical and Materials Engineering">Metallurgy Eng.</option>
+            </select>
+          </div>
+          <div class="jobs-list-container" id="pub-jobs-list">
+            <!-- Loaded dynamically from SEED_JOBS -->
+          </div>
+        </section>
+
+        <!-- PANEL: SHARED COMPANIES CATALOG -->
+        <section id="panel-shared-companies" class="panel">
+          <div class="section-header">
+            <div>
+              <h1 class="section-title">Registered Hiring Partners</h1>
+              <p class="section-subtitle">Explore past hiring counts, candidate reviews, and selection criteria.</p>
+            </div>
+          </div>
+          <div class="jobs-list-container" id="pub-companies-list">
+            <!-- Dynamic Company Profiles Cards -->
+          </div>
+        </section>
+
+        <!-- PANEL: GUEST PLACEMENT STATS -->
+        <section id="panel-guest-stats" class="panel">
+          <div class="section-header">
+            <div>
+              <h1 class="section-title">Ecosystem Placement Analytics</h1>
+              <p class="section-subtitle">Visual summaries of branch-wise hire rates, package ranges, and trends.</p>
+            </div>
+          </div>
+
+          <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(320px, 1fr)); gap: 1.5rem; margin-bottom: 2rem;">
+            
+            <!-- Plot 1: Branch placements SVG -->
+            <div class="chart-container-box">
+              <h3 style="margin-bottom: 1rem; color: var(--text-primary); font-size: 0.95rem;">Branch-Wise Hires (Current Batch)</h3>
+              <svg class="chart-svg" viewBox="0 0 400 220">
+                <!-- Grid Lines -->
+                <line x1="40" y1="20" x2="380" y2="20" stroke="rgba(255,255,255,0.05)" stroke-width="1" />
+                <line x1="40" y1="70" x2="380" y2="70" stroke="rgba(255,255,255,0.05)" stroke-width="1" />
+                <line x1="40" y1="120" x2="380" y2="120" stroke="rgba(255,255,255,0.05)" stroke-width="1" />
+                <line x1="40" y1="170" x2="380" y2="170" stroke="rgba(255,255,255,0.05)" stroke-width="1" />
+                
+                <!-- Y-Axis Labels -->
+                <text x="30" y="24" fill="var(--text-muted)" font-size="10" text-anchor="end">120</text>
+                <text x="30" y="74" fill="var(--text-muted)" font-size="10" text-anchor="end">80</text>
+                <text x="30" y="124" fill="var(--text-muted)" font-size="10" text-anchor="end">40</text>
+                <text x="30" y="174" fill="var(--text-muted)" font-size="10" text-anchor="end">0</text>
+                
+                <!-- Bars (CSE, ETC, EE, ME, CE, AE, CHE, MME) -->
+                <!-- CSE (110) -->
+                <rect x="50" y="32" width="22" height="138" fill="url(#blue-grad)" rx="4"/>
+                <text x="61" y="185" fill="var(--text-muted)" font-size="8" text-anchor="middle">CSE</text>
+                
+                <!-- ETC (85) -->
+                <rect x="90" y="63" width="22" height="107" fill="url(#blue-grad)" rx="4"/>
+                <text x="101" y="185" fill="var(--text-muted)" font-size="8" text-anchor="middle">ETC</text>
+                
+                <!-- EE (70) -->
+                <rect x="130" y="82" width="22" height="88" fill="url(#cyan-grad)" rx="4"/>
+                <text x="141" y="185" fill="var(--text-muted)" font-size="8" text-anchor="middle">EE</text>
+                
+                <!-- ME (75) -->
+                <rect x="170" y="76" width="22" height="94" fill="url(#cyan-grad)" rx="4"/>
+                <text x="181" y="185" fill="var(--text-muted)" font-size="8" text-anchor="middle">ME</text>
+                
+                <!-- CE (50) -->
+                <rect x="210" y="107" width="22" height="63" fill="url(#purple-grad)" rx="4"/>
+                <text x="221" y="185" fill="var(--text-muted)" font-size="8" text-anchor="middle">CE</text>
+                
+                <!-- AE (45) -->
+                <rect x="250" y="113" width="22" height="57" fill="url(#purple-grad)" rx="4"/>
+                <text x="261" y="185" fill="var(--text-muted)" font-size="8" text-anchor="middle">AE</text>
+                
+                <!-- CHE (40) -->
+                <rect x="290" y="120" width="22" height="50" fill="url(#orange-grad)" rx="4"/>
+                <text x="301" y="185" fill="var(--text-muted)" font-size="8" text-anchor="middle">CHE</text>
+                
+                <!-- MME (42) -->
+                <rect x="330" y="117" width="22" height="53" fill="url(#orange-grad)" rx="4"/>
+                <text x="341" y="185" fill="var(--text-muted)" font-size="8" text-anchor="middle">MME</text>
+                
+                <!-- Gradients Definition -->
+                <defs>
+                  <linearGradient id="blue-grad" x1="0" y1="0" x2="0" y2="1">
+                    <stop offset="0%" stop-color="#1d4ed8" />
+                    <stop offset="100%" stop-color="#3b82f6" stop-opacity="0.3"/>
+                  </linearGradient>
+                  <linearGradient id="cyan-grad" x1="0" y1="0" x2="0" y2="1">
+                    <stop offset="0%" stop-color="#06b6d4" />
+                    <stop offset="100%" stop-color="#22d3ee" stop-opacity="0.3"/>
+                  </linearGradient>
+                  <linearGradient id="purple-grad" x1="0" y1="0" x2="0" y2="1">
+                    <stop offset="0%" stop-color="#6d28d9" />
+                    <stop offset="100%" stop-color="#8b5cf6" stop-opacity="0.3"/>
+                  </linearGradient>
+                  <linearGradient id="orange-grad" x1="0" y1="0" x2="0" y2="1">
+                    <stop offset="0%" stop-color="#b45309" />
+                    <stop offset="100%" stop-color="#f59e0b" stop-opacity="0.3"/>
+                  </linearGradient>
+                </defs>
+              </svg>
+            </div>
+
+            <!-- Plot 2: Salary Package Distribution Donut -->
+            <div class="chart-container-box">
+              <h3 style="margin-bottom: 1rem; color: var(--text-primary); font-size: 0.95rem;">Package Ranges Distribution</h3>
+              <svg class="chart-svg" viewBox="0 0 320 220">
+                <!-- Circle Donut (Calculated Stroke-dasharray percentages) -->
+                <!-- Base Circle -->
+                <circle cx="160" cy="100" r="70" fill="none" stroke="rgba(255,255,255,0.03)" stroke-width="25"/>
+                
+                <!-- 10 LPA+ (30% = stroke dash 132 of 440) -->
+                <circle cx="160" cy="100" r="70" fill="none" stroke="#10b981" stroke-width="25" stroke-dasharray="132 440" stroke-dashoffset="0"/>
+                
+                <!-- 6-10 LPA (45% = stroke dash 198 of 440) -->
+                <circle cx="160" cy="100" r="70" fill="none" stroke="#3b82f6" stroke-width="25" stroke-dasharray="198 440" stroke-dashoffset="-132"/>
+                
+                <!-- 4-6 LPA (25% = stroke dash 110 of 440) -->
+                <circle cx="160" cy="100" r="70" fill="none" stroke="#f59e0b" stroke-width="25" stroke-dasharray="110 440" stroke-dashoffset="-330"/>
+                
+                <!-- Text Center -->
+                <text x="160" y="95" fill="var(--text-primary)" font-size="16" font-weight="700" text-anchor="middle">₹6.8 LPA</text>
+                <text x="160" y="115" fill="var(--text-muted)" font-size="9" text-anchor="middle">Average package</text>
+              </svg>
+              
+              <div class="chart-legend">
+                <div class="legend-item"><span class="legend-color-box" style="background: #10b981;"></span><span>&gt; ₹10 LPA (30%)</span></div>
+                <div class="legend-item"><span class="legend-color-box" style="background: #3b82f6;"></span><span>₹6 - ₹10 LPA (45%)</span></div>
+                <div class="legend-item"><span class="legend-color-box" style="background: #f59e0b;"></span><span>₹4 - ₹6 LPA (25%)</span></div>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- PANEL: GUEST TRAINING SECTION -->
+        <section id="panel-guest-training" class="panel">
+          <div class="section-header">
+            <div>
+              <h1 class="section-title">Prep & Learning Center</h1>
+              <p class="section-subtitle">Access learning sheets, sample aptitude questions, and technical stubs.</p>
+            </div>
+          </div>
+
+          <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 1.5rem; margin-bottom: 2rem;">
+            <!-- Category 1: Quantitative Aptitude -->
+            <div class="stat-card" style="text-align: left; align-items: flex-start; padding: 1.5rem;">
+              <h3 style="color: var(--text-primary); margin-bottom: 0.5rem; font-size: 1.1rem;">📝 Quantitative Aptitude</h3>
+              <p style="font-size: 0.8rem; color: var(--text-muted); margin-bottom: 1rem;">Practice formulas on Speed & Distance, Probability, Time & Work, and Interest equations.</p>
+              <ul style="font-size: 0.85rem; padding-left: 1.25rem; color: var(--text-secondary); margin-bottom: 1rem; display: flex; flex-direction: column; gap: 0.4rem;">
+                <li>Time, Speed & Distance Notes (PDF)</li>
+                <li>Permutation & Combination Rules</li>
+                <li>Data Interpretation Formulas</li>
+              </ul>
+              <button class="btn btn-secondary btn-small" onclick="alert('Downloading Aptitude Material packet...');">Download Materials</button>
+            </div>
+
+            <!-- Category 2: Tech Mock Questions -->
+            <div class="stat-card" style="text-align: left; align-items: flex-start; padding: 1.5rem;">
+              <h3 style="color: var(--text-primary); margin-bottom: 0.5rem; font-size: 1.1rem;">💻 Coding & DSA Sheets</h3>
+              <p style="font-size: 0.8rem; color: var(--text-muted); margin-bottom: 1rem;">Revise arrays, trees, heaps, dynamic programming, and algorithm runtime complexities.</p>
+              <ul style="font-size: 0.85rem; padding-left: 1.25rem; color: var(--text-secondary); margin-bottom: 1rem; display: flex; flex-direction: column; gap: 0.4rem;">
+                <li>Top 50 Arrays & Linked Lists Qs</li>
+                <li>System Design Basic Architectures</li>
+                <li>SQL Schema Design Queries</li>
+              </ul>
+              <button class="btn btn-secondary btn-small" onclick="alert('Downloading DSA Cheat Sheet...');">Download Cheat Sheet</button>
+            </div>
+
+            <!-- Category 3: HR & Resume templates -->
+            <div class="stat-card" style="text-align: left; align-items: flex-start; padding: 1.5rem;">
+              <h3 style="color: var(--text-primary); margin-bottom: 0.5rem; font-size: 1.1rem;">👔 HR Interview Guides</h3>
+              <p style="font-size: 0.8rem; color: var(--text-muted); margin-bottom: 1rem;">Standout strategies for answering behavioral questions, body language, and resume writing.</p>
+              <ul style="font-size: 0.85rem; padding-left: 1.25rem; color: var(--text-secondary); margin-bottom: 1rem; display: flex; flex-direction: column; gap: 0.4rem;">
+                <li>Behavioral Qs STAR framework</li>
+                <li>Resume structure guide</li>
+                <li>Soft skills video guidelines</li>
+              </ul>
+              <button class="btn btn-secondary btn-small" onclick="alert('Downloading HR Guide document...');">Download HR Guide</button>
+            </div>
+          </div>
+        </section>
+
+        <!-- PANEL: GUEST CONTACT -->
+        <section id="panel-guest-contact" class="panel">
+          <div class="section-header">
+            <div>
+              <h1 class="section-title">Get In Touch</h1>
+              <p class="section-subtitle">Reach out to the TPO department or submit portal feedback.</p>
+            </div>
+          </div>
+
+          <div style="display: grid; grid-template-columns: 1fr 1.2fr; gap: 2rem; margin-bottom: 2rem;">
+            <!-- Contact details card -->
+            <div class="stat-card" style="align-items: flex-start; text-align: left; padding: 2rem;">
+              <h3 style="color: var(--text-primary); margin-bottom: 1rem; font-size: 1.2rem;">Placement Office Details</h3>
+              <div style="display: flex; flex-direction: column; gap: 1.25rem; font-size: 0.9rem; color: var(--text-secondary);">
+                <div>
+                  <strong>Head TPO Officer:</strong>
+                  <p style="margin-top: 0.25rem;">Dr. Siddharth Kumar Panda</p>
+                </div>
+                <div>
+                  <strong>Address:</strong>
+                  <p style="margin-top: 0.25rem;">Training & Placement Block, PMEC Campus, Berhampur, Odisha, 761003</p>
+                </div>
+                <div>
+                  <strong>Official Hotline:</strong>
+                  <p style="margin-top: 0.25rem;">+91 94371 82930</p>
+                </div>
+                <div>
+                  <strong>Email:</strong>
+                  <p style="margin-top: 0.25rem;">tpo@pmec.ac.in</p>
+                </div>
+              </div>
+            </div>
+
+            <!-- Feedback form -->
+            <div class="stat-card" style="align-items: flex-start; text-align: left; padding: 2rem;">
+              <h3 style="color: var(--text-primary); margin-bottom: 1rem; font-size: 1.2rem;">Submit Feedback / Inquiry</h3>
+              <form id="contact-feedback-form" style="width: 100%; display: flex; flex-direction: column; gap: 1rem;">
+                <div class="form-group" style="margin: 0; width: 100%;">
+                  <label class="form-label">Full Name</label>
+                  <input type="text" class="form-input" required placeholder="Enter name">
+                </div>
+                <div class="form-group" style="margin: 0; width: 100%;">
+                  <label class="form-label">Email ID</label>
+                  <input type="email" class="form-input" required placeholder="Enter email">
+                </div>
+                <div class="form-group" style="margin: 0; width: 100%;">
+                  <label class="form-label">Inquiry Message</label>
+                  <textarea class="form-textarea" required rows="3" placeholder="Write message details..."></textarea>
+                </div>
+                <button type="submit" class="btn btn-primary" style="margin-top: 0.5rem; align-self: flex-start;">Send Message</button>
+              </form>
+            </div>
+          </div>
+        </section>
+
+
+        <!-- ==================== STUDENT ROLE PANELS ==================== -->
+
+        <!-- PANEL: STUDENT DASHBOARD -->
+        <section id="panel-student-dashboard" class="panel">
+          <div class="section-header">
+            <div>
+              <h1 class="section-title" id="student-welcome-title">Student Dashboard</h1>
+              <p class="section-subtitle">Review credentials completion, training progress, and notification alerts.</p>
+            </div>
+          </div>
+
+          <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 1.5rem; margin-bottom: 2rem;">
+            <!-- Profile completion progress box -->
+            <div class="stat-card" style="text-align: left; align-items: flex-start; padding: 1.5rem;">
+              <h3 style="color: var(--text-primary); font-size: 1rem; margin-bottom: 0.5rem;">Profile Setup Completeness</h3>
+              <div style="display: flex; align-items: center; gap: 1rem; width: 100%; margin: 0.5rem 0;">
+                <div style="flex-grow: 1; height: 12px; background: rgba(255,255,255,0.05); border-radius: 6px; overflow: hidden;">
+                  <div style="width: 82%; height: 100%; background: linear-gradient(90deg, var(--accent-primary), var(--accent-success));" id="profile-progress-bar"></div>
+                </div>
+                <span style="font-weight: 700; color: var(--accent-success);" id="profile-progress-text">82%</span>
+              </div>
+              <p style="font-size: 0.8rem; color: var(--text-muted); margin-bottom: 1rem;">Complete academic, GitHub/LinkedIn URLs, and certificates tabs to reach 100% eligibility score.</p>
+              
+              <!-- Training attendance counter -->
+              <div style="border-top: 1px solid var(--border-color); padding-top: 1rem; width: 100%; display: flex; justify-content: space-between; align-items: center;">
+                <div>
+                  <span style="display: block; font-size: 0.8rem; color: var(--text-muted);">Training Attendance</span>
+                  <span style="font-size: 1.25rem; font-weight: 700; color: var(--text-primary);" id="student-attendance-value">85%</span>
+                </div>
+                <span class="status-badge status-placed">Attend. Clear</span>
+              </div>
+            </div>
+
+            <!-- Academic Credentials summary box -->
+            <div class="stat-card" style="text-align: left; align-items: flex-start; padding: 1.5rem;">
+              <h3 style="color: var(--text-primary); font-size: 1rem; margin-bottom: 0.5rem;">Academic Credentials</h3>
+              <div style="width: 100%; display: flex; flex-direction: column; gap: 0.65rem; margin-top: 0.5rem; font-size: 0.85rem;">
+                <div style="display: flex; justify-content: space-between; border-bottom: 1px solid var(--border-color); padding-bottom: 0.4rem;">
+                  <span style="color: var(--text-secondary);">Roll Number:</span>
+                  <strong style="color: var(--text-primary);" id="dash-student-roll">Loading...</strong>
+                </div>
+                <div style="display: flex; justify-content: space-between; border-bottom: 1px solid var(--border-color); padding-bottom: 0.4rem;">
+                  <span style="color: var(--text-secondary);">Branch:</span>
+                  <strong style="color: var(--text-primary);" id="dash-student-branch">Loading...</strong>
+                </div>
+                <div style="display: flex; justify-content: space-between; border-bottom: 1px solid var(--border-color); padding-bottom: 0.4rem;">
+                  <span style="color: var(--text-secondary);">Current CGPA:</span>
+                  <strong style="color: var(--text-primary);" id="dash-student-cgpa">Loading...</strong>
+                </div>
+                <div style="display: flex; justify-content: space-between; align-items: center; padding-top: 0.2rem;">
+                  <span style="color: var(--text-secondary);">Eligibility Status:</span>
+                  <span class="status-badge status-placed" id="dash-student-eligible" style="font-size: 0.7rem; padding: 0.15rem 0.5rem;">Eligible</span>
+                </div>
+              </div>
+            </div>
+
+            <!-- Placed offer letter downloads -->
+            <div class="stat-card" style="text-align: left; align-items: flex-start; padding: 1.5rem;">
+              <h3 style="color: var(--text-primary); font-size: 1rem; margin-bottom: 0.5rem;">Extended Placement Offers</h3>
+              <div id="offer-letter-box" style="width: 100%; display: flex; flex-direction: column; gap: 0.75rem; margin-top: 0.5rem;">
+                <!-- Filled dynamically or placeholder -->
+                <p style="font-size: 0.8rem; color: var(--text-muted);">No job offers received yet. Apply to jobs and complete interviews to receive official offer letters.</p>
+              </div>
+            </div>
+          </div>
+
+          <!-- Notices / Alerts Board -->
+          <h2 style="font-family: 'Outfit', sans-serif; font-size: 1.3rem; margin-bottom: 1rem; display: flex; align-items: center; gap: 0.5rem;">
+            <span style="color: var(--accent-primary)">🔔</span> Notifications & TPO Notices
+          </h2>
+          <div class="notice-list-container" id="student-notices-feed" style="margin-bottom: 2rem;">
+            <!-- Injected programmatically from SEED_NOTICES -->
+          </div>
+        </section>
+
+        <!-- PANEL: STUDENT MY PROFILE -->
+        <section id="panel-student-profile" class="panel">
+          <div class="section-header">
+            <div>
+              <h1 class="section-title">My Academic Credentials</h1>
+              <p class="section-subtitle">Manage roll records, branches, social links, and NPTEL certifications.</p>
+            </div>
+          </div>
+
+          <form id="student-profile-form" style="display: grid; grid-template-columns: 1fr 1fr; gap: 1.5rem; margin-bottom: 2rem;">
+            <!-- Left Info Block -->
+            <div class="stat-card" style="align-items: flex-start; text-align: left; padding: 2rem; gap: 1rem;">
+              <h3 style="color: var(--text-primary); font-size: 1.1rem; border-bottom: 1px solid var(--border-color); padding-bottom: 0.5rem; width: 100%;">Academic Records</h3>
+              <div class="form-group" style="margin: 0; width: 100%;">
+                <label class="form-label">Full Name</label>
+                <input type="text" class="form-input" id="profile-edit-name" required>
+              </div>
+              <div class="form-group" style="margin: 0; width: 100%;">
+                <label class="form-label">Email Address</label>
+                <input type="email" class="form-input" id="profile-edit-email" required>
+              </div>
+              <div class="form-row" style="width: 100%;">
+                <div class="form-group" style="margin:0;">
+                  <label class="form-label">Roll Number</label>
+                  <input type="text" class="form-input" id="profile-edit-roll" readonly>
+                </div>
+                <div class="form-group" style="margin:0;">
+                  <label class="form-label">Branch Department</label>
+                  <input type="text" class="form-input" id="profile-edit-branch" readonly>
+                </div>
+              </div>
+              <div class="form-row" style="width: 100%;">
+                <div class="form-group" style="margin:0;">
+                  <label class="form-label">Current CGPA</label>
+                  <input type="text" class="form-input" id="profile-edit-cgpa" required>
+                </div>
+                <div class="form-group" style="margin:0;">
+                  <label class="form-label">Active Backlogs</label>
+                  <input type="number" class="form-input" id="profile-edit-backlogs" required>
+                </div>
+              </div>
+            </div>
+
+            <!-- Right URLs Block -->
+            <div class="stat-card" style="align-items: flex-start; text-align: left; padding: 2rem; gap: 1rem;">
+              <h3 style="color: var(--text-primary); font-size: 1.1rem; border-bottom: 1px solid var(--border-color); padding-bottom: 0.5rem; width: 100%;">Portfolio & Links</h3>
+              <div class="form-group" style="margin: 0; width: 100%;">
+                <label class="form-label">GitHub URL</label>
+                <input type="text" class="form-input" id="profile-edit-github">
+              </div>
+              <div class="form-group" style="margin: 0; width: 100%;">
+                <label class="form-label">LinkedIn Profile URL</label>
+                <input type="text" class="form-input" id="profile-edit-linkedin">
+              </div>
+              <div class="form-group" style="margin: 0; width: 100%;">
+                <label class="form-label">Personal Portfolio URL</label>
+                <input type="text" class="form-input" id="profile-edit-portfolio">
+              </div>
+              <button type="submit" class="btn btn-primary" style="margin-top: 1rem; width: 100%;">Update Profile Credentials</button>
+            </div>
+          </form>
+
+          <!-- Certificates Section -->
+          <h2 style="font-family: 'Outfit', sans-serif; font-size: 1.3rem; margin-bottom: 1rem;">Verified Certifications (AWS, NPTEL, Coursera)</h2>
+          <div style="display: grid; grid-template-columns: 1fr 1.5fr; gap: 2rem; margin-bottom: 3rem;">
+            <!-- Upload Certificate Form -->
+            <div class="stat-card" style="align-items: flex-start; text-align: left; padding: 1.5rem;">
+              <h3 style="color: var(--text-primary); font-size: 1rem; margin-bottom: 1rem;">Upload Certificate Log</h3>
+              <form id="add-certificate-form" style="width: 100%; display: flex; flex-direction: column; gap: 0.75rem;">
+                <div class="form-group" style="margin: 0; width: 100%;">
+                  <label class="form-label">Certificate Title</label>
+                  <input type="text" class="form-input" id="cert-title-input" required placeholder="e.g. AWS Certified Developer">
+                </div>
+                <div class="form-row" style="width: 100%;">
+                  <div class="form-group" style="margin:0;">
+                    <label class="form-label">Issuer</label>
+                    <input type="text" class="form-input" id="cert-issuer-input" required placeholder="e.g. AWS, NPTEL">
+                  </div>
+                  <div class="form-group" style="margin:0;">
+                    <label class="form-label">Category</label>
+                    <select class="form-select" id="cert-category-input">
+                      <option value="NPTEL">NPTEL</option>
+                      <option value="Coursera">Coursera</option>
+                      <option value="AWS">AWS</option>
+                      <option value="Google">Google</option>
+                      <option value="Hackathon">Hackathon</option>
+                    </select>
+                  </div>
+                </div>
+                <button type="submit" class="btn btn-primary" style="margin-top: 0.5rem; align-self: flex-start;">Log Certificate</button>
+              </form>
+            </div>
+
+            <!-- Certificates List -->
+            <div class="table-container" style="background: var(--bg-card); border-radius: 12px; border: var(--glass-border);">
+              <table class="custom-table">
+                <thead>
+                  <tr>
+                    <th>Certificate Name</th>
+                    <th>Issuer</th>
+                    <th>Category</th>
+                    <th style="text-align: right;">Action</th>
+                  </tr>
+                </thead>
+                <tbody id="student-certificates-list">
+                  <!-- Loaded dynamically -->
+                </tbody>
+              </table>
+            </div>
+          </div>
+        </section>
+
+        <!-- PANEL: STUDENT RESUME BUILDER -->
+        <section id="panel-student-resumes" class="panel">
+          <div class="section-header">
+            <div>
+              <h1 class="section-title">Online Resume Builder</h1>
+              <p class="section-subtitle">Fill details, select ATS-friendly templates, and download vector print PDFs.</p>
+            </div>
+          </div>
+
+          <div class="resume-templates-row">
+            <div class="resume-template-card active" data-template="classic">
+              <div class="template-preview-img">Classic Layout</div>
+              <strong style="color: var(--text-primary); font-size: 0.85rem;">Classic Executive</strong>
+            </div>
+            <div class="resume-template-card" data-template="modern">
+              <div class="template-preview-img">Modern Layout</div>
+              <strong style="color: var(--text-primary); font-size: 0.85rem;">Modern Tech Two-Column</strong>
+            </div>
+            <div class="resume-template-card" data-template="creative">
+              <div class="template-preview-img">Creative Layout</div>
+              <strong style="color: var(--text-primary); font-size: 0.85rem;">Creative Splash</strong>
+            </div>
+          </div>
+
+          <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 2rem; align-items: flex-start;">
+            
+            <!-- Resume Input Fields Form -->
+            <div class="stat-card" style="align-items: flex-start; text-align: left; padding: 2rem; gap: 1rem;">
+              <h3 style="color: var(--text-primary); font-size: 1.1rem; border-bottom: 1px solid var(--border-color); padding-bottom: 0.5rem; width: 100%;">Resume Information</h3>
+              <form id="resume-builder-form" style="width: 100%; display: flex; flex-direction: column; gap: 0.75rem;">
+                <div class="form-row" style="width: 100%;">
+                  <div class="form-group" style="margin:0;">
+                    <label class="form-label">Full Name</label>
+                    <input type="text" class="form-input" id="res-form-name" required>
+                  </div>
+                  <div class="form-group" style="margin:0;">
+                    <label class="form-label">Contact Email</label>
+                    <input type="email" class="form-input" id="res-form-email" required>
+                  </div>
+                </div>
+                <div class="form-row" style="width: 100%;">
+                  <div class="form-group" style="margin:0;">
+                    <label class="form-label">Contact Phone</label>
+                    <input type="text" class="form-input" id="res-form-phone" required>
+                  </div>
+                  <div class="form-group" style="margin:0;">
+                    <label class="form-label">Location Address</label>
+                    <input type="text" class="form-input" id="res-form-address" required>
+                  </div>
+                </div>
+                <div class="form-row" style="width: 100%;">
+                  <div class="form-group" style="margin:0;">
+                    <label class="form-label">LinkedIn profile</label>
+                    <input type="text" class="form-input" id="res-form-linkedin">
+                  </div>
+                  <div class="form-group" style="margin:0;">
+                    <label class="form-label">GitHub URL</label>
+                    <input type="text" class="form-input" id="res-form-github">
+                  </div>
+                </div>
+                <div class="form-row" style="width: 100%;">
+                  <div class="form-group" style="margin:0;">
+                    <label class="form-label">Degree/Branch Title</label>
+                    <input type="text" class="form-input" id="res-form-degree" required>
+                  </div>
+                  <div class="form-group" style="margin:0;">
+                    <label class="form-label">GPA/CGPA</label>
+                    <input type="text" class="form-input" id="res-form-cgpa" required>
+                  </div>
+                </div>
+                <div class="form-group" style="margin: 0; width: 100%;">
+                  <label class="form-label">Technical Skills (comma separated)</label>
+                  <input type="text" class="form-input" id="res-form-skills" required>
+                </div>
+                <div class="form-group" style="margin: 0; width: 100%;">
+                  <label class="form-label">Work Experience</label>
+                  <textarea class="form-textarea" id="res-form-experience" rows="3" required></textarea>
+                </div>
+                <div class="form-group" style="margin: 0; width: 100%;">
+                  <label class="form-label">Projects</label>
+                  <textarea class="form-textarea" id="res-form-projects" rows="3" required></textarea>
+                </div>
+                <button type="button" class="btn btn-primary" id="save-resume-btn-field" style="width: 100%;">Refresh Printable Preview</button>
+              </form>
+            </div>
+
+            <!-- Resume Preview Panel and Print Trigger -->
+            <div>
+              <div style="display: flex; justify-content: space-between; align-items: center;">
+                <h3 style="color: var(--text-primary); font-size: 1.1rem; font-family: 'Outfit';">Print Preview</h3>
+                <button class="btn btn-secondary btn-small" id="print-resume-pdf-btn">🖨️ Download PDF / Print</button>
+              </div>
+              <div class="resume-preview-panel resume-classic" id="resume-print-area">
+                <!-- Injected dynamically via templates JS -->
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- PANEL: STUDENT INTERVIEW PREP -->
+        <section id="panel-student-prep" class="panel">
+          <div class="section-header">
+            <div>
+              <h1 class="section-title">Placement Prep sandbox</h1>
+              <p class="section-subtitle">Run aptitude quizzes and mock coding compiles to clear screening rounds.</p>
+            </div>
+          </div>
+
+          <div style="display: grid; grid-template-columns: 1fr 1.3fr; gap: 2rem; align-items: flex-start; margin-bottom: 3rem;">
+            
+            <!-- Aptitude / MCQ Quiz -->
+            <div class="stat-card" style="align-items: flex-start; text-align: left; padding: 2rem;">
+              <h3 style="color: var(--text-primary); font-size: 1.1rem; border-bottom: 1px solid var(--border-color); padding-bottom: 0.5rem; width: 100%; margin-bottom: 1rem; display: flex; justify-content: space-between; align-items: center;">
+                <span>Aptitude Practice Test</span>
+                <span id="quiz-score-badge" class="status-badge" style="display:none; background: rgba(16, 185, 129, 0.1); color: var(--accent-success);">Score: 4/4</span>
+              </h3>
+              
+              <div id="quiz-question-container" style="width: 100%;">
+                <!-- Dynamic Quiz Questions Injected -->
+              </div>
+              
+              <div style="display: flex; gap: 0.5rem; margin-top: 1rem; width: 100%;">
+                <button class="btn btn-secondary" id="quiz-prev-btn" style="flex:1;">Previous</button>
+                <button class="btn btn-secondary" id="quiz-next-btn" style="flex:1;">Next</button>
+                <button class="btn btn-primary" id="quiz-submit-btn" style="flex:1.2;">Evaluate Quiz</button>
+              </div>
+            </div>
+
+            <!-- Coding Editor Mockup -->
+            <div class="stat-card" style="align-items: flex-start; text-align: left; padding: 2rem;">
+              <h3 style="color: var(--text-primary); font-size: 1.1rem; margin-bottom: 0.5rem; width: 100%;">Mock Coding Sandbox</h3>
+              <p style="font-size: 0.8rem; color: var(--text-muted); margin-bottom: 1rem;">Problem: Write a program to reverse a given string in-place.</p>
+              
+              <div class="code-editor-area" style="width: 100%; margin-bottom: 1rem;">
+                <div class="editor-header">
+                  <span>reverseString.js</span>
+                  <div class="editor-tabs">
+                    <span class="editor-tab">JavaScript</span>
+                  </div>
+                </div>
+                <textarea class="editor-textarea" id="mock-code-editor" rows="8">function reverseString(str) {
+  // Write your code here
+  return str.split("").reverse().join("");
+}</textarea>
+                <div class="console-output-box" id="editor-console-box">
+                  Console: Ready to execute tests...
+                </div>
+              </div>
+              
+              <button class="btn btn-primary" id="run-code-test-btn" style="align-self: flex-start;">Run Code Validation Tests</button>
+            </div>
+          </div>
+        </section>
+
+        <!-- PANEL: STUDENT DISCUSSION FORUM -->
+        <section id="panel-student-forum" class="panel">
+          <div class="section-header">
+            <div>
+              <h1 class="section-title">Discussion Board</h1>
+              <p class="section-subtitle">Ask questions, share interview logs, and interact with fellow candidates.</p>
+            </div>
+          </div>
+
+          <!-- Forum layout structure -->
+          <div style="display: grid; grid-template-columns: 1.5fr 1fr; gap: 2rem; align-items: flex-start; margin-bottom: 3rem;">
+            
+            <!-- Thread catalog -->
+            <div>
+              <div id="forum-threads-list">
+                <!-- Injected programmatically from SEED_FORUM -->
+              </div>
+            </div>
+
+            <!-- Post New Thread -->
+            <div class="stat-card" style="align-items: flex-start; text-align: left; padding: 1.5rem;">
+              <h3 style="color: var(--text-primary); font-size: 1.1rem; border-bottom: 1px solid var(--border-color); padding-bottom: 0.5rem; width: 100%; margin-bottom: 1rem;">Post Placement Query</h3>
+              <form id="new-thread-form" style="width: 100%; display: flex; flex-direction: column; gap: 0.75rem;">
+                <div class="form-group" style="margin: 0; width: 100%;">
+                  <label class="form-label">Thread Title</label>
+                  <input type="text" class="form-input" id="thread-title-input" required placeholder="e.g. Wipro GD rounds structure">
+                </div>
+                <div class="form-group" style="margin: 0; width: 100%;">
+                  <label class="form-label">Details / Experience Description</label>
+                  <textarea class="form-textarea" id="thread-content-input" rows="4" required placeholder="Describe your question or selection rounds in detail..."></textarea>
+                </div>
+                <button type="submit" class="btn btn-primary" style="align-self: flex-start; margin-top: 0.5rem;">Publish Thread</button>
+              </form>
+            </div>
+          </div>
+        </section>
+
+        <!-- PANEL: STUDENT CALENDAR -->
+        <section id="panel-student-calendar" class="panel">
+          <div class="section-header">
+            <div>
+              <h1 class="section-title">Placement Drive Calendar</h1>
+              <p class="section-subtitle">Track visit milestones, drive deadlines, and scheduled interview dates.</p>
+            </div>
+          </div>
+
+          <div class="calendar-wrapper" style="margin-bottom: 3rem;">
+            <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 1.5rem;">
+              <h2 style="font-family: 'Outfit'; font-size: 1.25rem; color: var(--text-primary);" id="calendar-month-label">July 2026</h2>
+              <div style="display: flex; gap: 0.5rem;">
+                <button class="btn btn-secondary btn-small" id="calendar-prev-month">&lt;</button>
+                <button class="btn btn-secondary btn-small" id="calendar-next-month">&gt;</button>
+              </div>
+            </div>
+
+            <div class="calendar-header-row">
+              <div>Sun</div><div>Mon</div><div>Tue</div><div>Wed</div><div>Thu</div><div>Fri</div><div>Sat</div>
+            </div>
+            
+            <div class="calendar-grid" id="calendar-days-grid">
+              <!-- Loaded programmatically -->
+            </div>
+          </div>
+        </section>
+
+
+        <!-- ==================== RECRUITER ROLE PANELS ==================== -->
+
+        <!-- PANEL: RECRUITER PROFILE -->
+        <section id="panel-recruiter-profile" class="panel">
+          <div class="section-header">
+            <div>
+              <h1 class="section-title">Company Portal Profile</h1>
+              <p class="section-subtitle">Edit company information, about cards, and recruitment history records.</p>
+            </div>
+          </div>
+
+          <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 2rem; margin-bottom: 3rem;">
+            <div class="stat-card" style="align-items: flex-start; text-align: left; padding: 2rem; gap: 1rem;">
+              <h3 style="color: var(--text-primary); font-size: 1.1rem; border-bottom: 1px solid var(--border-color); padding-bottom: 0.5rem; width: 100%;">Profile Information</h3>
+              <form id="recruiter-profile-form" style="width: 100%; display: flex; flex-direction: column; gap: 0.75rem;">
+                <div class="form-row" style="width: 100%;">
+                  <div class="form-group" style="margin:0;">
+                    <label class="form-label">Company Name</label>
+                    <input type="text" class="form-input" id="rec-comp-name" value="Reliance Jio" required>
+                  </div>
+                  <div class="form-group" style="margin:0;">
+                    <label class="form-label">Industry Domain</label>
+                    <input type="text" class="form-input" id="rec-comp-industry" value="Telecommunication & IT" required>
+                  </div>
+                </div>
+                <div class="form-group" style="margin:0; width: 100%;">
+                  <label class="form-label">HQ Office Location</label>
+                  <input type="text" class="form-input" id="rec-comp-location" value="Mumbai, Maharashtra" required>
+                </div>
+                <div class="form-group" style="margin:0; width: 100%;">
+                  <label class="form-label">About Company Description</label>
+                  <textarea class="form-textarea" id="rec-comp-about" rows="4" required>Reliance Jio Infocomm Limited is an Indian telecommunications company and subsidiary of Jio Platforms, providing nationwide LTE and 5G fiber networks.</textarea>
+                </div>
+                <button type="submit" class="btn btn-primary" style="margin-top: 0.5rem;">Update Public Profile</button>
+              </form>
+            </div>
+
+            <!-- Recruitment statistics edit -->
+            <div class="stat-card" style="align-items: flex-start; text-align: left; padding: 2rem;">
+              <h3 style="color: var(--text-primary); font-size: 1.1rem; border-bottom: 1px solid var(--border-color); padding-bottom: 0.5rem; width: 100%; margin-bottom: 1rem;">Hiring Statistics Overview</h3>
+              <div style="display: flex; flex-direction: column; gap: 1rem; width: 100%;">
+                <div style="display: flex; justify-content: space-between; border-bottom: 1px solid var(--border-color); padding-bottom: 0.5rem;">
+                  <span style="color: var(--text-secondary);">Past Hires at PMEC:</span>
+                  <strong style="color: var(--text-primary);">125 Hires</strong>
+                </div>
+                <div style="display: flex; justify-content: space-between; border-bottom: 1px solid var(--border-color); padding-bottom: 0.5rem;">
+                  <span style="color: var(--text-secondary);">Highest Offered Package:</span>
+                  <strong style="color: var(--text-primary);">₹9.6 LPA</strong>
+                </div>
+                <div style="display: flex; justify-content: space-between; border-bottom: 1px solid var(--border-color); padding-bottom: 0.5rem;">
+                  <span style="color: var(--text-secondary);">Hiring Process Rounds:</span>
+                  <strong style="color: var(--text-primary);">Aptitude MCQ, Tech interview, HR round</strong>
+                </div>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- PANEL: RECRUITER CANDIDATES PIPELINE -->
+        <section id="panel-recruiter-candidates" class="panel">
+          <div class="section-header">
+            <div>
+              <h1 class="section-title">Student Application Pipeline</h1>
+              <p class="section-subtitle">Advance candidate evaluation stages, inspect qualifications, and download resumes.</p>
+            </div>
+          </div>
+
+          <!-- Placement Metrics summary cards -->
+          <div class="stats-grid" style="margin-bottom: 2rem;">
+            <div class="stat-card">
+              <span class="stat-value" id="stat-total-jobs">0</span>
+              <span class="stat-label">Total Jobs Posted</span>
+            </div>
+            <div class="stat-card">
+              <span class="stat-value" id="stat-total-apps">0</span>
+              <span class="stat-label">Applications Received</span>
+            </div>
+            <div class="stat-card">
+              <span class="stat-value" id="stat-placed-count">0</span>
+              <span class="stat-label">Candidates Placed (Offers)</span>
+            </div>
+            <div class="stat-card">
+              <span class="stat-value" id="stat-pending-reviews">0</span>
+              <span class="stat-label">Pending Reviews</span>
+            </div>
+          </div>
+
+          <div class="table-container" style="margin-bottom: 3rem;">
+            <table class="custom-table">
+              <thead>
+                <tr>
+                  <th>Student Applicant</th>
+                  <th>Applied Profile</th>
+                  <th>Resume Credentials</th>
+                  <th>Submitted Date</th>
+                  <th>Pipeline Stage</th>
+                  <th style="text-align: right;">Actions</th>
+                </tr>
+              </thead>
+              <tbody id="recruiter-apps-list">
+                <!-- Loaded dynamically -->
+              </tbody>
+            </table>
+          </div>
+        </section>
+
+        <!-- PANEL: RECRUITER POST JOB -->
+        <section id="panel-recruiter-post" class="panel">
+          <div class="section-header">
+            <div>
+              <h1 class="section-title">Publish Job Openings</h1>
+              <p class="section-subtitle">Add campus placement vacancies, select target branches, and assign packages.</p>
+            </div>
+          </div>
+
+          <div class="stat-card" style="align-items: flex-start; text-align: left; padding: 2rem; max-width: 680px; margin: 0 auto 3rem auto;">
+            <h3 style="color: var(--text-primary); font-size: 1.1rem; border-bottom: 1px solid var(--border-color); padding-bottom: 0.5rem; width: 100%; margin-bottom: 1rem;">Job Vacancy Parameters</h3>
+            <form id="job-post-form" style="width: 100%; display: flex; flex-direction: column; gap: 0.75rem;">
+              <div class="form-row" style="width: 100%;">
+                <div class="form-group" style="margin:0;">
+                  <label class="form-label">Hiring Company</label>
+                  <input type="text" class="form-input" id="job-company" required placeholder="e.g. Jio">
+                </div>
+                <div class="form-group" style="margin:0;">
+                  <label class="form-label">Job Profile Title</label>
+                  <input type="text" class="form-input" id="job-title" required placeholder="e.g. Network Engineer">
+                </div>
+              </div>
+              <div class="form-row" style="width: 100%;">
+                <div class="form-group" style="margin:0;">
+                  <label class="form-label">Target Branch / Major</label>
+                  <select class="form-select" id="job-dept">
+                    <option value="Computer Science and Engineering">Computer Science and Engineering</option>
+                    <option value="Electronics and Telecommunication Engineering">Electronics and Telecommunication Engineering</option>
+                    <option value="Electrical Engineering">Electrical Engineering</option>
+                    <option value="Mechanical Engineering">Mechanical Engineering</option>
+                    <option value="Civil Engineering">Civil Engineering</option>
+                    <option value="Automobile Engineering">Automobile Engineering</option>
+                    <option value="Chemical Engineering">Chemical Engineering</option>
+                    <option value="Metallurgical and Materials Engineering">Metallurgical and Materials Engineering</option>
+                  </select>
+                </div>
+                <div class="form-group" style="margin:0;">
+                  <label class="form-label">Job Class / Type</label>
+                  <select class="form-select" id="job-type">
+                    <option value="Full-time">Full-time</option>
+                    <option value="Internship">Internship</option>
+                    <option value="Remote">Remote</option>
+                  </select>
+                </div>
+              </div>
+              <div class="form-row" style="width: 100%;">
+                <div class="form-group" style="margin:0;">
+                  <label class="form-label">Hiring Office Location</label>
+                  <input type="text" class="form-input" id="job-location" required placeholder="e.g. Hyderabad">
+                </div>
+                <div class="form-group" style="margin:0;">
+                  <label class="form-label">Compensation / Package (Rupees)</label>
+                  <input type="text" class="form-input" id="job-salary" required placeholder="e.g. ₹8,00,000 / Year">
+                </div>
+              </div>
+              <div class="form-row" style="width: 100%;">
+                <div class="form-group" style="margin:0;">
+                  <label class="form-label">Eligibility criteria</label>
+                  <input type="text" class="form-input" id="job-eligibility" value="CGPA >= 7.0, No Active Backlogs" required>
+                </div>
+                <div class="form-group" style="margin:0;">
+                  <label class="form-label">Last Date to Apply</label>
+                  <input type="date" class="form-input" id="job-deadline" value="2026-07-20" required>
+                </div>
+              </div>
+              <div class="form-group" style="margin:0; width: 100%;">
+                <label class="form-label">Job Role & Duties Description</label>
+                <textarea class="form-textarea" id="job-desc" rows="3" required placeholder="Describe requirements..."></textarea>
+              </div>
+              <div class="form-group" style="margin:0; width: 100%;">
+                <label class="form-label">Required Skills & Certs (one per line)</label>
+                <textarea class="form-textarea" id="job-reqs" rows="3" required placeholder="e.g. Python coding skills"></textarea>
+              </div>
+              <button type="submit" class="btn btn-primary" style="margin-top: 1rem; width: 100%;">Publish Campus Vacancy</button>
+            </form>
+          </div>
+        </section>
+
+
+        <!-- ==================== PLACEMENT OFFICER (TPO) ROLE PANELS ==================== -->
+
+        <!-- PANEL: TPO STUDENT REGISTRATION APPROVALS -->
+        <section id="panel-tpo-approvals" class="panel">
+          <div class="section-header">
+            <div>
+              <h1 class="section-title">Student Registration Approvals</h1>
+              <p class="section-subtitle">Approve eligibility status and verify student credentials before job applications.</p>
+            </div>
+          </div>
+
+          <div class="table-container" style="margin-bottom: 3rem;">
+            <table class="custom-table">
+              <thead>
+                <tr>
+                  <th>Student Name</th>
+                  <th>Roll ID / Major</th>
+                  <th>CGPA Score</th>
+                  <th>Backlogs</th>
+                  <th>Attendance</th>
+                  <th>Eligibility Status</th>
+                  <th style="text-align: right;">Action Toggle</th>
+                </tr>
+              </thead>
+              <tbody id="tpo-student-approvals-list">
+                <!-- Loaded programmatically -->
+              </tbody>
+            </table>
+          </div>
+        </section>
+
+        <!-- PANEL: TPO ADD DRIVE -->
+        <section id="panel-tpo-drives" class="panel">
+          <div class="section-header">
+            <div>
+              <h1 class="section-title">Schedule Placement Drives</h1>
+              <p class="section-subtitle">Add upcoming company events, assign locations, deadlines, and broadcast notice alerts.</p>
+            </div>
+          </div>
+
+          <div class="stat-card" style="align-items: flex-start; text-align: left; padding: 2rem; max-width: 650px; margin: 0 auto 3rem auto;">
+            <h3 style="color: var(--text-primary); font-size: 1.1rem; border-bottom: 1px solid var(--border-color); padding-bottom: 0.5rem; width: 100%; margin-bottom: 1.25rem;">Drive Event Parameters</h3>
+            <form id="tpo-drive-form" style="width: 100%; display: flex; flex-direction: column; gap: 0.75rem;">
+              <div class="form-group" style="margin: 0; width: 100%;">
+                <label class="form-label">Placement Drive Title</label>
+                <input type="text" class="form-input" id="drive-title" required placeholder="e.g. Reliance Jio Recruitment Drive">
+              </div>
+              <div class="form-row" style="width: 100%;">
+                <div class="form-group" style="margin:0;">
+                  <label class="form-label">Event Date</label>
+                  <input type="date" class="form-input" id="drive-date" required>
+                </div>
+                <div class="form-group" style="margin:0;">
+                  <label class="form-label">Event Start Time</label>
+                  <input type="text" class="form-input" id="drive-time" required placeholder="e.g. 09:30 AM">
+                </div>
+              </div>
+              <div class="form-row" style="width: 100%;">
+                <div class="form-group" style="margin:0;">
+                  <label class="form-label">Event Venue / Lab</label>
+                  <input type="text" class="form-input" id="drive-venue" required placeholder="e.g. Seminar Hall, ETC block">
+                </div>
+                <div class="form-group" style="margin:0;">
+                  <label class="form-label">Hiring Eligibility Limits</label>
+                  <input type="text" class="form-input" id="drive-eligibility" value="CGPA >= 7.0, ETC/CSE" required>
+                </div>
+              </div>
+              <div class="form-row" style="width: 100%;">
+                <div class="form-group" style="margin:0;">
+                  <label class="form-label">Registration Deadline</label>
+                  <input type="date" class="form-input" id="drive-deadline" required>
+                </div>
+                <div class="form-group" style="margin:0;">
+                  <label class="form-label">Total Available Slots (Seats)</label>
+                  <input type="number" class="form-input" id="drive-seats" value="100" required>
+                </div>
+              </div>
+              <div class="form-group" style="margin:0; width: 100%;">
+                <label class="form-label">Notice Board Alert Announcement Text</label>
+                <textarea class="form-textarea" id="drive-notice-text" rows="3" required placeholder="Describe event details for the student bulletin feed..."></textarea>
+              </div>
+              <button type="submit" class="btn btn-primary" style="margin-top: 1rem; width: 100%;">Create Drive Event & Alert</button>
+            </form>
+          </div>
+        </section>
+
+        <!-- PANEL: TPO REPORTS & ANALYTICS -->
+        <section id="panel-tpo-reports" class="panel">
+          <div class="section-header">
+            <div>
+              <h1 class="section-title">Hiring Analysis Reports</h1>
+              <p class="section-subtitle">Generate CSV placement spreadsheets and analyze year-wise university hiring.</p>
+            </div>
+          </div>
+
+          <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 2rem; margin-bottom: 3rem;">
+            
+            <!-- Generate CSV reports -->
+            <div class="stat-card" style="align-items: flex-start; text-align: left; padding: 2rem;">
+              <h3 style="color: var(--text-primary); font-size: 1.1rem; border-bottom: 1px solid var(--border-color); padding-bottom: 0.5rem; width: 100%; margin-bottom: 1rem;">Export Placements CSV Sheet</h3>
+              <p style="font-size: 0.85rem; color: var(--text-secondary); line-height: 1.5; margin-bottom: 1.5rem;">Download the full spreadsheet of placed students, including salaries, departments, and hiring companies, for NAAC accreditation files.</p>
+              <button class="btn btn-primary" onclick="alert('Exporting students_placed_report_2026.csv...');">Generate Placement CSV Sheet</button>
+            </div>
+
+            <!-- Trends metrics chart -->
+            <div class="chart-container-box">
+              <h3 style="margin-bottom: 1rem; color: var(--text-primary); font-size: 0.95rem;">Hiring Rate Trends (Year-wise)</h3>
+              <svg class="chart-svg" viewBox="0 0 350 200">
+                <!-- Line Chart -->
+                <line x1="30" y1="20" x2="330" y2="20" stroke="rgba(255,255,255,0.05)" stroke-width="1" />
+                <line x1="30" y1="70" x2="330" y2="70" stroke="rgba(255,255,255,0.05)" stroke-width="1" />
+                <line x1="30" y1="120" x2="330" y2="120" stroke="rgba(255,255,255,0.05)" stroke-width="1" />
+                <line x1="30" y1="170" x2="330" y2="170" stroke="rgba(255,255,255,0.05)" stroke-width="1" />
+                
+                <text x="22" y="24" fill="var(--text-muted)" font-size="8" text-anchor="end">500</text>
+                <text x="22" y="74" fill="var(--text-muted)" font-size="8" text-anchor="end">300</text>
+                <text x="22" y="124" fill="var(--text-muted)" font-size="8" text-anchor="end">100</text>
+                <text x="22" y="174" fill="var(--text-muted)" font-size="8" text-anchor="end">0</text>
+                
+                <!-- Line path nodes: 2023(280), 2024(340), 2025(410), 2026(420) -->
+                <path d="M 50 130 L 130 115 L 210 97 L 290 95" fill="none" stroke="var(--accent-primary)" stroke-width="3" />
+                
+                <!-- Dots -->
+                <circle cx="50" cy="130" r="5" fill="var(--accent-primary)"/>
+                <circle cx="130" cy="115" r="5" fill="var(--accent-primary)"/>
+                <circle cx="210" cy="97" r="5" fill="var(--accent-primary)"/>
+                <circle cx="290" cy="95" r="5" fill="var(--accent-primary)"/>
+                
+                <!-- X Labels -->
+                <text x="50" y="190" fill="var(--text-muted)" font-size="9" text-anchor="middle">2023</text>
+                <text x="130" y="190" fill="var(--text-muted)" font-size="9" text-anchor="middle">2024</text>
+                <text x="210" y="190" fill="var(--text-muted)" font-size="9" text-anchor="middle">2025</text>
+                <text x="290" y="190" fill="var(--text-muted)" font-size="9" text-anchor="middle">2026 (Est)</text>
+              </svg>
+            </div>
+          </div>
+        </section>
+
+
+        <!-- ==================== ADMINISTRATOR ROLE PANELS ==================== -->
+
+        <!-- PANEL: ADMIN MANAGE USERS -->
+        <section id="panel-admin-users" class="panel">
+          <div class="section-header">
+            <div>
+              <h1 class="section-title">Ecosystem Records Control</h1>
+              <p class="section-subtitle">Edit company files, add student profiles, and delete outdated entries.</p>
+            </div>
+          </div>
+
+          <div style="display: grid; grid-template-columns: 1fr 1.2fr; gap: 2rem; margin-bottom: 3rem; align-items: flex-start;">
+            
+            <!-- Quick Add Student Form -->
+            <div class="stat-card" style="align-items: flex-start; text-align: left; padding: 2rem; gap: 0.75rem;">
+              <h3 style="color: var(--text-primary); font-size: 1.1rem; border-bottom: 1px solid var(--border-color); padding-bottom: 0.5rem; width: 100%; margin-bottom: 0.5rem;">Quick Create Student</h3>
+              <form id="admin-create-student-form" style="width: 100%; display: flex; flex-direction: column; gap: 0.75rem;">
+                <div class="form-group" style="margin: 0; width: 100%;">
+                  <label class="form-label">Student Name</label>
+                  <input type="text" class="form-input" id="admin-stud-name" required placeholder="e.g. Siddharth Dash">
+                </div>
+                <div class="form-group" style="margin: 0; width: 100%;">
+                  <label class="form-label">Email ID</label>
+                  <input type="email" class="form-input" id="admin-stud-email" required placeholder="e.g. sdash.etc23@pmec.ac.in">
+                </div>
+                <div class="form-row" style="width: 100%;">
+                  <div class="form-group" style="margin:0;">
+                    <label class="form-label">Roll Number</label>
+                    <input type="text" class="form-input" id="admin-stud-roll" required placeholder="2301105102">
+                  </div>
+                  <div class="form-group" style="margin:0;">
+                    <label class="form-label">CGPA</label>
+                    <input type="text" class="form-input" id="admin-stud-cgpa" value="8.0" required>
+                  </div>
+                </div>
+                <div class="form-group" style="margin: 0; width: 100%;">
+                  <label class="form-label">Department / Branch</label>
+                  <select class="form-select" id="admin-stud-branch">
+                    <option value="Computer Science and Engineering">Computer Science and Engineering</option>
+                    <option value="Electronics and Telecommunication Engineering">Electronics and Telecommunication Engineering</option>
+                    <option value="Electrical Engineering">Electrical Engineering</option>
+                    <option value="Mechanical Engineering">Mechanical Engineering</option>
+                    <option value="Civil Engineering">Civil Engineering</option>
+                    <option value="Automobile Engineering">Automobile Engineering</option>
+                    <option value="Chemical Engineering">Chemical Engineering</option>
+                    <option value="Metallurgical and Materials Engineering">Metallurgical and Materials Engineering</option>
+                  </select>
+                </div>
+                <button type="submit" class="btn btn-primary" style="margin-top: 0.5rem;">Create Student Profile</button>
+              </form>
+            </div>
+
+            <!-- List of Jobs to delete/edit -->
+            <div class="stat-card" style="align-items: flex-start; text-align: left; padding: 2rem;">
+              <h3 style="color: var(--text-primary); font-size: 1.1rem; border-bottom: 1px solid var(--border-color); padding-bottom: 0.5rem; width: 100%; margin-bottom: 1rem;">Active Campus Vacancies</h3>
+              <div class="table-container" style="width:100%; max-height: 420px; overflow-y:auto;">
+                <table class="custom-table">
+                  <thead>
+                    <tr>
+                      <th>Role & Company</th>
+                      <th>Branch</th>
+                      <th style="text-align: right;">Delete</th>
+                    </tr>
+                  </thead>
+                  <tbody id="admin-jobs-list-table">
+                    <!-- Injected dynamically -->
+                  </tbody>
+                </table>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- PANEL: ADMIN DATABASE UTILITIES -->
+        <section id="panel-admin-db" class="panel">
+          <div class="section-header">
+            <div>
+              <h1 class="section-title">Ecosystem Database Utilities</h1>
+              <p class="section-subtitle">Download database backups, upload JSON state configurations, and audit local variables.</p>
+            </div>
+          </div>
+
+          <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 2rem; margin-bottom: 3rem;">
+            <!-- Database Backup Download -->
+            <div class="stat-card" style="align-items: flex-start; text-align: left; padding: 2rem;">
+              <h3 style="color: var(--text-primary); font-size: 1.1rem; border-bottom: 1px solid var(--border-color); padding-bottom: 0.5rem; width: 100%; margin-bottom: 1rem;">Backup Portal State (JSON)</h3>
+              <p style="font-size: 0.85rem; color: var(--text-secondary); line-height: 1.5; margin-bottom: 1.5rem;">Generate and save a formatted `.json` backup file of all current local storage settings (including job cards, candidate resumes, quiz questions, and forums).</p>
+              <button class="btn btn-primary" id="db-backup-download-btn">Download Database Backup (.json)</button>
+            </div>
+
+            <!-- Database Restore Upload -->
+            <div class="stat-card" style="align-items: flex-start; text-align: left; padding: 2rem;">
+              <h3 style="color: var(--text-primary); font-size: 1.1rem; border-bottom: 1px solid var(--border-color); padding-bottom: 0.5rem; width: 100%; margin-bottom: 1rem;">Restore Portal State (JSON)</h3>
+              <p style="font-size: 0.85rem; color: var(--text-secondary); line-height: 1.5; margin-bottom: 1.5rem;">Upload a previously saved `.json` file to restore job listings, application flows, calendar entries, and student credentials.</p>
+              <form id="db-restore-form" style="width: 100%; display: flex; flex-direction: column; gap: 0.75rem;">
+                <input type="file" class="form-input" id="db-restore-file-input" accept=".json" required>
+                <button type="submit" class="btn btn-secondary" style="align-self: flex-start; margin-top: 0.5rem;">Restore DB State File</button>
+              </form>
+            </div>
+          </div>
+        </section>
+
+      </div>
+    </main>
+  </div>
+
+  <!-- ==================== MODAL OVERLAYS ==================== -->
+
+  <!-- MODAL 1: JOB DETAILS (STUDENT APPLY ACTIONS) -->
+  <div class="modal-overlay" id="job-detail-modal">
+    <div class="modal-card">
+      <div class="modal-header">
+        <h2 style="font-family: 'Outfit'; margin: 0; font-size: 1.25rem; color: var(--text-primary);">Campus Job Opportunity</h2>
+        <button class="modal-close" onclick="closeModal('job-detail-modal')">×</button>
+      </div>
+      <div class="modal-body">
+        <div style="display: flex; align-items: center; gap: 1rem; margin-bottom: 1.5rem;">
+          <div class="company-logo" id="modal-company-logo" style="width: 52px; height: 52px; font-size: 1.5rem;">J</div>
+          <div>
+            <h3 id="modal-job-title" style="margin: 0; font-size: 1.3rem;">Software Engineer</h3>
+            <p id="modal-job-company" style="margin: 0.2rem 0 0 0; color: var(--accent-primary); font-weight: 600;">Jio</p>
+          </div>
+        </div>
+
+        <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 1rem; margin-bottom: 1.5rem; background: rgba(255,255,255,0.02); padding: 1rem; border-radius: 10px; border: var(--glass-border);">
+          <div>
+            <span style="font-size: 0.75rem; color: var(--text-muted); display: block;">OFFERED PACKAGE</span>
+            <strong id="modal-job-salary" style="color: var(--text-primary); font-size: 1rem;">₹8,50,000 / Year</strong>
+          </div>
+          <div>
+            <span style="font-size: 0.75rem; color: var(--text-muted); display: block;">JOB LOCATION</span>
+            <strong id="modal-job-location" style="color: var(--text-primary); font-size: 1rem;">Mumbai, India</strong>
+          </div>
+          <div style="margin-top: 0.5rem;">
+            <span style="font-size: 0.75rem; color: var(--text-muted); display: block;">VACANCY CLASS</span>
+            <strong id="modal-job-type" style="color: var(--text-primary); font-size: 1rem;">Full-time</strong>
+          </div>
+          <div style="margin-top: 0.5rem;">
+            <span style="font-size: 0.75rem; color: var(--text-muted); display: block;">ELIGIBILITY SCORE</span>
+            <strong id="modal-job-eligibility" style="color: var(--accent-secondary); font-size: 1rem;">CGPA >= 7.0</strong>
+          </div>
+        </div>
+
+        <h4 style="margin: 1.5rem 0 0.5rem 0; color: var(--text-primary); font-size: 0.95rem;">Hiring Requirements</h4>
+        <ul class="modal-bullets" id="modal-job-reqs">
+          <!-- Loaded dynamically -->
+        </ul>
+
+        <h4 style="margin: 1.5rem 0 0.5rem 0; color: var(--text-primary); font-size: 0.95rem;">Duties & Job Description</h4>
+        <p class="modal-description-text" id="modal-job-desc">Analyze network loops...</p>
+
+        <!-- Apply section -->
+        <div id="apply-section" style="border-top: 1px solid var(--border-color); padding-top: 1.5rem; margin-top: 1.5rem;">
+          <div class="form-group">
+            <label class="form-label">Choose Resume/Credentials Profile</label>
+            <select class="form-select" id="apply-resume-select">
+              <!-- Injected dynamically -->
+            </select>
+          </div>
+        </div>
+      </div>
+      <div class="modal-footer">
+        <button class="btn btn-secondary" onclick="closeModal('job-detail-modal')">Close details</button>
+        <button class="btn btn-primary" id="submit-application-btn">Submit Application</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- MODAL 2: APPLICATION TRACKER (STUDENT PIPELINE PROGRESS) -->
+  <div class="modal-overlay" id="app-tracker-modal">
+    <div class="modal-card" style="max-width: 650px;">
+      <div class="modal-header">
+        <h2 style="font-family: 'Outfit'; margin: 0; font-size: 1.25rem; color: var(--text-primary);">Application Stage Tracker</h2>
+        <button class="modal-close" onclick="closeModal('app-tracker-modal')">×</button>
+      </div>
+      <div class="modal-body">
+        <div style="margin-bottom: 1.5rem;">
+          <h3 id="tracker-job-title" style="margin: 0; font-size: 1.2rem;">Systems Analyst</h3>
+          <p id="tracker-company" style="margin: 0.2rem 0 0 0; color: var(--accent-primary); font-weight: 600;">Wipro</p>
+        </div>
+
+        <!-- Horizontal Timeline -->
+        <div class="timeline-tracker">
+          <div class="timeline-progress-line" id="tracker-progress-line"></div>
+          
+          <div class="timeline-step" id="step-Applied">
+            <div class="timeline-dot">1</div>
+            <span class="timeline-label">Applied</span>
+          </div>
+          <div class="timeline-step" id="step-Screening">
+            <div class="timeline-dot">2</div>
+            <span class="timeline-label">Screening</span>
+          </div>
+          <div class="timeline-step" id="step-Interviewing">
+            <div class="timeline-dot">3</div>
+            <span class="timeline-label">Interview</span>
+          </div>
+          <div class="timeline-step" id="step-Offer">
+            <div class="timeline-dot">4</div>
+            <span class="timeline-label">Result</span>
+          </div>
+        </div>
+
+        <h4 style="margin: 2rem 0 0.75rem 0; color: var(--text-primary); font-size: 0.95rem;">Timeline Updates & Audits</h4>
+        <div class="timeline-logs" id="tracker-logs-container">
+          <!-- Logs loaded dynamically -->
+        </div>
+      </div>
+      <div class="modal-footer">
+        <button class="btn btn-secondary" onclick="closeModal('app-tracker-modal')">Close Tracker</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- MODAL 3: RECRUITER PIPELINE ADVANCEMENT -->
+  <div class="modal-overlay" id="status-update-modal">
+    <div class="modal-card">
+      <div class="modal-header">
+        <h2 style="font-family: 'Outfit'; margin: 0; font-size: 1.25rem; color: var(--text-primary);">Advance Evaluation Stage</h2>
+        <button class="modal-close" onclick="closeModal('status-update-modal')">×</button>
+      </div>
+      <div class="modal-body">
+        <input type="hidden" id="status-modal-app-id">
+        <p id="status-modal-candidate-info" style="color: var(--text-secondary); margin-bottom: 1.5rem;">Candidate: Loading...</p>
+        
+        <div class="form-group">
+          <label class="form-label">Evaluate Pipeline Stage</label>
+          <select class="form-select" id="status-modal-select">
+            <option value="Applied">Applied (Reset)</option>
+            <option value="Screening">Move to Screening</option>
+            <option value="Interviewing">Schedule Interview Round</option>
+            <option value="Offer Extended">Extend Placement Offer 🎉</option>
+            <option value="Rejected">Close Application / Reject ✕</option>
+          </select>
+        </div>
+        
+        <div class="form-group">
+          <label class="form-label">TPO Audit Note / Remarks</label>
+          <textarea class="form-textarea" id="status-modal-comment" rows="3" placeholder="e.g. Cleared round 1 technical interview, scheduled round 2."></textarea>
+        </div>
+      </div>
+      <div class="modal-footer">
+        <button class="btn btn-secondary" onclick="closeModal('status-update-modal')">Cancel</button>
+        <button class="btn btn-primary" id="save-status-btn">Update Stage</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- MODAL 4: COMPANY DETAILS (PROFILE + REVIEWS + STATS) -->
+  <div class="modal-overlay" id="company-detail-modal">
+    <div class="modal-card" style="max-width: 750px;">
+      <div class="modal-header">
+        <h2 style="font-family: 'Outfit'; margin: 0; font-size: 1.25rem; color: var(--text-primary);">Company Directory Profile</h2>
+        <button class="modal-close" onclick="closeModal('company-detail-modal')">×</button>
+      </div>
+      <div class="modal-body" style="padding: 1.5rem 2rem;">
+        
+        <!-- Company Header Summary -->
+        <div style="display: flex; align-items: center; gap: 1.25rem; margin-bottom: 1.5rem;">
+          <div class="company-logo" id="comp-modal-logo" style="width: 56px; height: 56px; font-size: 1.6rem; background: linear-gradient(135deg, var(--accent-primary) 0%, var(--accent-secondary) 100%);">J</div>
+          <div>
+            <h3 id="comp-modal-name" style="margin: 0; font-size: 1.4rem;">Reliance Jio</h3>
+            <p id="comp-modal-industry" style="margin: 0.15rem 0 0 0; color: var(--accent-primary); font-weight: 500; font-size: 0.85rem;">Telecommunication & Software</p>
+            <span id="comp-modal-location" style="font-size: 0.75rem; color: var(--text-muted);">📍 Mumbai, Maharashtra</span>
+          </div>
+        </div>
+
+        <!-- Custom tabs within modal -->
+        <div style="display: flex; gap: 1rem; border-bottom: 1px solid var(--border-color); padding-bottom: 0.5rem; margin-bottom: 1.25rem;">
+          <button class="btn btn-secondary btn-small" id="comp-tab-about-btn" style="background: rgba(29, 78, 216, 0.15); border-color: var(--accent-primary);">About & Hiring</button>
+          <button class="btn btn-secondary btn-small" id="comp-tab-reviews-btn">Alumni Reviews</button>
+          <button class="btn btn-secondary btn-small" id="comp-tab-jobs-btn">Active Openings</button>
+        </div>
+
+        <!-- TAB CONTENT 1: ABOUT & HIRING -->
+        <div id="comp-tab-about" class="comp-modal-tab-content">
+          <h4 style="margin: 0 0 0.5rem 0; color: var(--text-primary); font-size: 0.95rem;">About the Company</h4>
+          <p id="comp-modal-about-text" style="font-size: 0.85rem; color: var(--text-secondary); line-height: 1.5; margin-bottom: 1.5rem;">Reliance Jio...</p>
+          
+          <h4 style="margin: 0 0 0.5rem 0; color: var(--text-primary); font-size: 0.95rem;">Hiring Process & Assessment</h4>
+          <p id="comp-modal-hiring-process" style="font-size: 0.85rem; color: var(--text-secondary); line-height: 1.5; margin-bottom: 1.5rem;">The standard campus drive includes: 1. Written Aptitude & Core MCQs, 2. Technical Code interview, 3. HR evaluation.</p>
+
+          <h4 style="margin: 0 0 0.5rem 0; color: var(--text-primary); font-size: 0.95rem;">Past Placement Records (PMEC)</h4>
+          <div class="table-container" style="margin-top: 0.5rem;">
+            <table class="custom-table" style="font-size: 0.8rem;">
+              <thead>
+                <tr>
+                  <th>Academic Year</th>
+                  <th>Students Hired</th>
+                  <th>Highest Offer</th>
+                  <th>Average Package</th>
+                </tr>
+              </thead>
+              <tbody id="comp-modal-past-records">
+                <!-- Loaded dynamically -->
+              </tbody>
+            </table>
+          </div>
+        </div>
+
+        <!-- TAB CONTENT 2: REVIEWS -->
+        <div id="comp-tab-reviews" class="comp-modal-tab-content" style="display: none;">
+          <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 1rem;">
+            <h4 style="margin: 0; color: var(--text-primary); font-size: 0.95rem;">Candidate & Alumni Reviews</h4>
+            <span style="font-size: 0.85rem; font-weight: 600; color: var(--accent-warning);" id="comp-modal-avg-rating">★ 4.8 / 5.0</span>
+          </div>
+
+          <!-- List of Reviews -->
+          <div id="comp-modal-reviews-list" style="display: flex; flex-direction: column; gap: 0.75rem; max-height: 240px; overflow-y: auto; margin-bottom: 1.5rem; padding-right: 0.5rem;">
+            <!-- Loaded dynamically -->
+          </div>
+
+          <!-- Write Review Form (Only accessible to logged-in students) -->
+          <div id="comp-modal-write-review-section" style="border-top: 1px solid var(--border-color); padding-top: 1.25rem; display: none;">
+            <h4 style="margin: 0 0 0.75rem 0; color: var(--text-primary); font-size: 0.95rem;">Submit Your Placement Review</h4>
+            <form id="comp-review-submit-form" style="display: flex; flex-direction: column; gap: 0.75rem;">
+              <div class="form-row">
+                <div class="form-group" style="margin:0;">
+                  <label class="form-label">Reviewer Name</label>
+                  <input type="text" class="form-input" id="comp-review-author-input" readonly value="">
+                </div>
+                <div class="form-group" style="margin:0;">
+                  <label class="form-label">Star Rating</label>
+                  <select class="form-select" id="comp-review-rating-input">
+                    <option value="5">★★★★★ (5 Stars)</option>
+                    <option value="4">★★★★☆ (4 Stars)</option>
+                    <option value="3">★★★☆☆ (3 Stars)</option>
+                    <option value="2">★★☆☆☆ (2 Stars)</option>
+                    <option value="1">★☆☆☆☆ (1 Star)</option>
+                  </select>
+                </div>
+              </div>
+              <div class="form-group" style="margin:0;">
+                <label class="form-label">Interview & Placement Review Comment</label>
+                <textarea class="form-textarea" id="comp-review-text-input" rows="2" required placeholder="Describe coding rounds, interview questions, or work culture..."></textarea>
+              </div>
+              <button type="submit" class="btn btn-primary btn-small" style="align-self: flex-start;">Publish Review</button>
+            </form>
+          </div>
+        </div>
+
+        <!-- TAB CONTENT 3: ACTIVE OPENINGS -->
+        <div id="comp-tab-jobs" class="comp-modal-tab-content" style="display: none;">
+          <h4 style="margin: 0 0 0.75rem 0; color: var(--text-primary); font-size: 0.95rem;">Current Campus Vacancies</h4>
+          <div id="comp-modal-jobs-list" style="display: flex; flex-direction: column; gap: 0.75rem;">
+            <!-- Loaded dynamically -->
+          </div>
+        </div>
+
+      </div>
+      <div class="modal-footer">
+        <button class="btn btn-secondary" onclick="closeModal('company-detail-modal')">Close Directory</button>
+      </div>
+    </div>
+  </div>
+  <!-- MODAL 5: STUDENT INITIAL REGISTRATION -->
+  <div class="modal-overlay" id="student-registration-modal" style="pointer-events: auto;">
+    <div class="modal-card" style="max-width: 650px; border: 1px solid rgba(255,255,255,0.08); background: var(--bg-card); box-shadow: 0 20px 50px rgba(0,0,0,0.6); border-radius: 16px;">
+      <div class="modal-header" style="border-bottom: 1px solid var(--border-color); padding-bottom: 0.75rem; display: flex; justify-content: space-between; align-items: center;">
+        <h2 style="font-family: 'Outfit'; margin: 0; font-size: 1.4rem; color: var(--text-primary);">Student Profile Setup</h2>
+        <button class="modal-close" onclick="closeModal('student-registration-modal')" style="background: none; border: none; color: var(--text-muted); font-size: 1.5rem; cursor: pointer; line-height: 1;">×</button>
+      </div>
+      <div class="modal-body" style="padding: 1.5rem 2rem;">
+        <p style="font-size: 0.85rem; color: var(--text-secondary); line-height: 1.4; text-align: center; margin-bottom: 1.5rem;">
+          Welcome to the PMEC Placement Portal! Please enter all details that will populate your academic credentials page, TPO logs, and resume builders.
+        </p>
+        <form id="student-reg-form" style="display: flex; flex-direction: column; gap: 1.25rem;">
+          
+          <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 1.25rem;">
+            <!-- Column 1: Academic Info -->
+            <div style="display: flex; flex-direction: column; gap: 1rem;">
+              <h3 style="font-size: 0.95rem; color: var(--accent-primary); margin: 0 0 0.25rem 0; border-bottom: 1px solid var(--border-color); padding-bottom: 0.25rem;">Academic Records</h3>
+              <div class="form-group" style="margin:0;">
+                <label class="form-label">Full Name</label>
+                <input type="text" class="form-input" id="reg-student-name" placeholder="e.g. Priyadarshini Mohanty" required>
+              </div>
+              <div class="form-group" style="margin:0;">
+                <label class="form-label">Roll Number</label>
+                <input type="text" class="form-input" id="reg-student-roll" placeholder="e.g. 2301105080" required>
+              </div>
+              <div class="form-group" style="margin:0;">
+                <label class="form-label">Email Address</label>
+                <input type="email" class="form-input" id="reg-student-email" placeholder="e.g. name.cse23@pmec.ac.in" required>
+              </div>
+              <div class="form-group" style="margin:0;">
+                <label class="form-label">Academic Branch</label>
+                <select class="form-select" id="reg-student-branch" required>
+                  <option value="Computer Science and Engineering">Computer Science (CSE)</option>
+                  <option value="Electronics and Telecommunication Engineering">Electronics & Telecom (ETC)</option>
+                  <option value="Electrical Engineering">Electrical Eng.</option>
+                  <option value="Mechanical Engineering">Mechanical Eng.</option>
+                  <option value="Civil Engineering">Civil Eng.</option>
+                  <option value="Automobile Engineering">Automobile Eng.</option>
+                  <option value="Chemical Engineering">Chemical Eng.</option>
+                  <option value="Metallurgical and Materials Engineering">Metallurgy Eng.</option>
+                </select>
+              </div>
+              <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 1rem;">
+                <div class="form-group" style="margin:0;">
+                  <label class="form-label">CGPA</label>
+                  <input type="number" step="0.01" min="0" max="10" class="form-input" id="reg-student-cgpa" placeholder="e.g. 8.54" required>
+                </div>
+                <div class="form-group" style="margin:0;">
+                  <label class="form-label">Active Backlogs</label>
+                  <input type="number" min="0" max="15" class="form-input" id="reg-student-backlogs" placeholder="e.g. 0" value="0" required>
+                </div>
+              </div>
+            </div>
+            
+            <!-- Column 2: Portfolio Links -->
+            <div style="display: flex; flex-direction: column; gap: 1rem;">
+              <h3 style="font-size: 0.95rem; color: var(--accent-primary); margin: 0 0 0.25rem 0; border-bottom: 1px solid var(--border-color); padding-bottom: 0.25rem;">Portfolio & Social Links</h3>
+              <div class="form-group" style="margin:0;">
+                <label class="form-label">GitHub URL</label>
+                <input type="url" class="form-input" id="reg-student-github" placeholder="e.g. https://github.com/username">
+              </div>
+              <div class="form-group" style="margin:0;">
+                <label class="form-label">LinkedIn Profile URL</label>
+                <input type="url" class="form-input" id="reg-student-linkedin" placeholder="e.g. https://linkedin.com/in/username">
+              </div>
+              <div class="form-group" style="margin:0;">
+                <label class="form-label">Personal Portfolio URL</label>
+                <input type="url" class="form-input" id="reg-student-portfolio" placeholder="e.g. https://mywebsite.dev">
+              </div>
+              <div class="form-group" style="margin:0;">
+                <label class="form-label">Training Attendance %</label>
+                <input type="text" class="form-input" id="reg-student-attendance" placeholder="e.g. 85%" value="85%" required>
+              </div>
+              <div class="form-group" style="margin:0;">
+                <label class="form-label">Placement Eligibility Status</label>
+                <select class="form-select" id="reg-student-eligible" required>
+                  <option value="true" selected>Verified Eligible</option>
+                  <option value="false">Suspended / Hold</option>
+                </select>
+              </div>
+            </div>
+          </div>
+          
+          <button type="submit" class="btn btn-primary" style="margin-top: 0.5rem; padding: 0.75rem; font-size: 0.95rem; font-weight:600; width: 100%;">Save and Initialize Workspace</button>
+        </form>
+      </div>
+    </div>
+  </div>
+
+  <!-- Toast Notification -->
+  <div class="toast" id="global-toast">
+    <span class="toast-icon">✓</span>
+    <span class="toast-message" id="global-toast-message">Task completed!</span>
+  </div>
+
+  <!-- Load JS files -->
+  <script src="js/store_v14.js"></script>
+  <script src="js/app_v14.js"></script>
+</body>
+</html>
