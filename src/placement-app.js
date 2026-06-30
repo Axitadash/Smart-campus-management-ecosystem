@@ -150,6 +150,7 @@ function initApp() {
           resData.degree = "B.Tech in Computer Science and Engineering";
           resData.cgpa = "8.85 / 10.0";
           window.placementStore.saveResumeData(resData);
+          if (window.syncRoleStates) window.syncRoleStates("student");
         }
 
         // Sync profile details
@@ -208,7 +209,7 @@ function initApp() {
     });
   });
 
-  function switchPanel(panelId) {
+  async function switchPanel(panelId) {
     activePanel = panelId;
 
     sidebarNavItems.forEach(item => {
@@ -227,46 +228,46 @@ function initApp() {
       }
     });
 
-    renderPanelData(panelId);
+    await renderPanelData(panelId);
   }
 
-  function renderPanelData(panelId) {
+  async function renderPanelData(panelId) {
     switch (panelId) {
       case "guest-home":
-        renderGuestHome();
+        await renderGuestHome();
         break;
       case "shared-jobs":
-        renderSharedJobs();
+        await renderSharedJobs();
         break;
       case "shared-companies":
-        renderSharedCompanies();
+        await renderSharedCompanies();
         break;
       case "student-dashboard":
-        renderStudentDashboard();
+        await renderStudentDashboard();
         break;
       case "student-profile":
-        renderStudentProfile();
+        await renderStudentProfile();
         break;
       case "student-resumes":
-        renderStudentResumes();
+        await renderStudentResumes();
         break;
       case "student-prep":
-        renderStudentPrep();
+        await renderStudentPrep();
         break;
       case "student-forum":
-        renderStudentForum();
+        await renderStudentForum();
         break;
       case "student-calendar":
-        renderStudentCalendar();
+        await renderStudentCalendar();
         break;
       case "recruiter-candidates":
-        renderRecruiterCandidates();
+        await renderRecruiterCandidates();
         break;
       case "tpo-approvals":
-        renderTpoApprovals();
+        await renderTpoApprovals();
         break;
       case "admin-users":
-        renderAdminUsers();
+        await renderAdminUsers();
         break;
       default:
         break;
@@ -275,14 +276,14 @@ function initApp() {
 
   // --- 1. PUBLIC GUEST PANELS ---
   
-  function renderGuestHome() {
-    const stats = window.placementStore.getStats();
+  async function renderGuestHome() {
+    const stats = await window.placementStore.getStats();
     document.getElementById("pub-stat-placed").textContent = stats.placedCount + "+";
     document.getElementById("pub-stat-companies").textContent = stats.companiesVisited + "+";
     document.getElementById("pub-stat-highest").textContent = stats.highestPackage;
     document.getElementById("pub-stat-avg").textContent = stats.averagePackage;
 
-    const events = window.placementStore.getEvents();
+    const events = await window.placementStore.getEvents();
     const container = document.getElementById("pub-upcoming-drives");
     
     if (events.length === 0) {
@@ -313,8 +314,8 @@ function initApp() {
     roleSelectBox.dispatchEvent(new Event("change"));
   });
 
-  function renderSharedJobs() {
-    const jobs = window.placementStore.getJobs();
+  async function renderSharedJobs() {
+    const jobs = await window.placementStore.getJobs();
     const query = searchBar ? searchBar.value.toLowerCase().trim() : "";
     const filterTypeEl = document.getElementById("pub-filter-type");
     const filterDeptEl = document.getElementById("pub-filter-dept");
@@ -388,8 +389,8 @@ function initApp() {
     });
   }
 
-  window.openJobDetailModal = function(jobId) {
-    const jobs = window.placementStore.getJobs();
+  window.openJobDetailModal = async function(jobId) {
+    const jobs = await window.placementStore.getJobs();
     const job = jobs.find(j => j.id === jobId);
     if (!job) return;
 
@@ -424,7 +425,7 @@ function initApp() {
       submitBtn.className = "btn btn-primary";
 
       // Load resumes list
-      const resumes = window.placementStore.getResumes();
+      const resumes = await window.placementStore.getResumes();
       const select = document.getElementById("apply-resume-select");
       if (resumes.length === 0) {
         select.innerHTML = `<option value="">-- No Resumes Uploaded --</option>`;
@@ -435,15 +436,15 @@ function initApp() {
       } else {
         select.innerHTML = resumes.map(res => `<option value="${res.id}">${res.name} (${res.size})</option>`).join("");
         submitBtn.disabled = false;
-        submitBtn.onclick = function() {
+        submitBtn.onclick = async function() {
           const resId = select.value;
           if (!resId) return;
 
-          const app = window.placementStore.addApplication(jobId, resId);
+          const app = await window.placementStore.addApplication(jobId, resId);
           if (app) {
             closeModal("job-detail-modal");
             showToast("Application submitted successfully!");
-            renderStudentDashboard();
+            await renderStudentDashboard();
           } else {
             showToast("You have already applied to this position!", "error");
           }
@@ -505,8 +506,8 @@ function initApp() {
     });
   }
 
-  function renderSharedCompanies() {
-    const jobs = window.placementStore.getJobs();
+  async function renderSharedCompanies() {
+    const jobs = await window.placementStore.getJobs();
     const query = searchBar.value.toLowerCase().trim();
     let companyNames = [...new Set(jobs.map(j => j.company))];
 
@@ -520,11 +521,11 @@ function initApp() {
       return;
     }
 
-    container.innerHTML = companyNames.map(name => {
+    const companyCards = await Promise.all(companyNames.map(async name => {
       const cJobs = jobs.filter(j => j.company === name);
       const randomColor = cJobs[0].logoColor;
       const initials = name.charAt(0);
-      const reviews = window.placementStore.getCompanyReviews(name);
+      const reviews = await window.placementStore.getCompanyReviews(name);
       
       return `
         <div class="job-card" style="cursor: pointer;" onclick="openCompanyDetailModal('${name}')">
@@ -542,12 +543,14 @@ function initApp() {
           </div>
         </div>
       `;
-    }).join("");
+    }));
+
+    container.innerHTML = companyCards.join("");
   }
 
   // --- COMPANY PROFILE DETAIL MODAL HANDLERS ---
-  window.openCompanyDetailModal = function(companyName) {
-    const jobs = window.placementStore.getJobs();
+  window.openCompanyDetailModal = async function(companyName) {
+    const jobs = await window.placementStore.getJobs();
     const cJobs = jobs.filter(j => j.company.toLowerCase() === companyName.toLowerCase());
     if (cJobs.length === 0) return;
 
@@ -609,7 +612,7 @@ function initApp() {
     });
 
     // Reviews tab
-    renderModalReviews(companyName);
+    await renderModalReviews(companyName);
 
     // Toggle Review Submission form based on role
     const reviewFormSection = document.getElementById("comp-modal-write-review-section");
@@ -629,26 +632,26 @@ function initApp() {
 
     // Unbind / Bind submit handler to prevent multi-submit bugs
     const reviewForm = document.getElementById("comp-review-submit-form");
-    reviewForm.onsubmit = function(e) {
+    reviewForm.onsubmit = async function(e) {
       e.preventDefault();
       const rating = document.getElementById("comp-review-rating-input").value;
       const text = document.getElementById("comp-review-text-input").value.trim();
       const author = document.getElementById("comp-review-author-input").value;
 
-      window.placementStore.addCompanyReview(companyName, rating, text, author);
-      renderModalReviews(companyName);
+      await window.placementStore.addCompanyReview(companyName, rating, text, author);
+      await renderModalReviews(companyName);
       document.getElementById("comp-review-text-input").value = "";
       showToast("Company review posted!");
       
       // Update Companies catalog card numbers
-      renderSharedCompanies();
+      await renderSharedCompanies();
     };
 
     document.getElementById("company-detail-modal").classList.add("active");
   };
 
-  function renderModalReviews(companyName) {
-    const reviews = window.placementStore.getCompanyReviews(companyName);
+  async function renderModalReviews(companyName) {
+    const reviews = await window.placementStore.getCompanyReviews(companyName);
     const reviewsList = document.getElementById("comp-modal-reviews-list");
     const avgRatingText = document.getElementById("comp-modal-avg-rating");
 
@@ -679,8 +682,8 @@ function initApp() {
 
   // --- 2. STUDENT WORKSPACE PANELS ---
 
-  function renderStudentDashboard() {
-    const profile = window.placementStore.getUserProfile();
+  async function renderStudentDashboard() {
+    const profile = await window.placementStore.fetchUserProfileFromServer();
     document.getElementById("student-welcome-title").textContent = `Welcome back, ${profile.name}!`;
     document.getElementById("profile-progress-bar").style.width = profile.profileComplete + "%";
     document.getElementById("profile-progress-text").textContent = profile.profileComplete + "%";
@@ -707,7 +710,7 @@ function initApp() {
     }
 
     // Load notices
-    const notices = window.placementStore.getNotices();
+    const notices = await window.placementStore.getNotices();
     const feed = document.getElementById("student-notices-feed");
     
     if (notices.length === 0) {
@@ -726,7 +729,7 @@ function initApp() {
     }
 
     // Placed offers
-    const apps = window.placementStore.getApplications();
+    const apps = await window.placementStore.getApplications();
     const offerLetterBox = document.getElementById("offer-letter-box");
     const placedApps = apps.filter(a => a.status === "Offer Extended");
     
@@ -745,8 +748,8 @@ function initApp() {
     }
   }
 
-  function renderStudentProfile() {
-    const profile = window.placementStore.getUserProfile();
+  async function renderStudentProfile() {
+    const profile = await window.placementStore.fetchUserProfileFromServer();
     document.getElementById("profile-edit-name").value = profile.name;
     document.getElementById("profile-edit-email").value = profile.email;
     document.getElementById("profile-edit-roll").value = profile.roll;
@@ -754,16 +757,16 @@ function initApp() {
     document.getElementById("profile-edit-cgpa").value = profile.cgpa;
     document.getElementById("profile-edit-backlogs").value = profile.backlogs;
 
-    const resData = window.placementStore.getResumeData();
+    const resData = await window.placementStore.getResumeData();
     document.getElementById("profile-edit-github").value = resData.github || "";
     document.getElementById("profile-edit-linkedin").value = resData.linkedin || "";
     document.getElementById("profile-edit-portfolio").value = resData.portfolio || "";
 
-    renderCertificates();
+    await renderCertificates();
   }
 
   // Submit Profile Form
-  document.getElementById("student-profile-form").addEventListener("submit", (e) => {
+  document.getElementById("student-profile-form").addEventListener("submit", async (e) => {
     e.preventDefault();
     const profile = window.placementStore.getUserProfile();
     profile.name = document.getElementById("profile-edit-name").value.trim();
@@ -771,26 +774,27 @@ function initApp() {
     profile.cgpa = document.getElementById("profile-edit-cgpa").value.trim();
     profile.backlogs = document.getElementById("profile-edit-backlogs").value;
 
-    window.placementStore.saveUserProfile(profile);
+    await window.placementStore.saveUserProfile(profile);
 
-    const resData = window.placementStore.getResumeData();
+    const resData = await window.placementStore.getResumeData();
     resData.name = profile.name;
     resData.email = profile.email;
     resData.github = document.getElementById("profile-edit-github").value.trim();
     resData.linkedin = document.getElementById("profile-edit-linkedin").value.trim();
     resData.portfolio = document.getElementById("profile-edit-portfolio").value.trim();
-    window.placementStore.saveResumeData(resData);
+    await window.placementStore.saveResumeData(resData);
 
     // Update global sidebar profile
     profileName.textContent = profile.name;
     
+    if (window.syncRoleStates) window.syncRoleStates("student");
     showToast("Profile credentials updated successfully!");
   });
 
   // Initial Student Registration Form Submit
   const regForm = document.getElementById("student-reg-form");
   if (regForm) {
-    regForm.addEventListener("submit", (e) => {
+    regForm.addEventListener("submit", async (e) => {
       e.preventDefault();
       const name = document.getElementById("reg-student-name").value.trim();
       const roll = document.getElementById("reg-student-roll").value.trim();
@@ -817,10 +821,10 @@ function initApp() {
         isNewProfile: false
       };
 
-      window.placementStore.saveUserProfile(profile);
+      await window.placementStore.saveUserProfile(profile);
 
       // Sync resume builder
-      const resData = window.placementStore.getResumeData();
+      const resData = await window.placementStore.getResumeData();
       resData.name = name;
       resData.email = email;
       resData.degree = `B.Tech in ${branch}`;
@@ -828,7 +832,7 @@ function initApp() {
       resData.github = github;
       resData.linkedin = linkedin;
       resData.portfolio = portfolio;
-      window.placementStore.saveResumeData(resData);
+      await window.placementStore.saveResumeData(resData);
 
       // Update avatar and labels
       if (profileAvatar) {
@@ -845,14 +849,16 @@ function initApp() {
       // Hide modal
       document.getElementById("student-registration-modal").classList.remove("active");
       
+      if (window.syncRoleStates) window.syncRoleStates("student");
+      
       // Load student panels
       switchPanel("student-dashboard");
       showToast(`Welcome to PMEC Portal, ${name}!`);
     });
   }
 
-  function renderCertificates() {
-    const certs = window.placementStore.getCertificates();
+  async function renderCertificates() {
+    const certs = await window.placementStore.getCertificates();
     const list = document.getElementById("student-certificates-list");
 
     if (certs.length === 0) {
@@ -864,7 +870,7 @@ function initApp() {
       <tr>
         <td><strong>${c.name}</strong></td>
         <td>${c.issuer}</td>
-        <td><span class="status-badge status-applied" style="padding: 0.15rem 0.5rem; font-size: 0.7rem;">${c.category}</span></td>
+        <td><span class="status-badge status-applied" style="padding: 0.15rem 0.5rem; font-size: 0.75rem;">${c.category}</span></td>
         <td style="text-align: right;">
           <button class="btn btn-danger btn-small" onclick="deleteStudentCertificate('${c.id}')">Delete</button>
         </td>
@@ -872,23 +878,23 @@ function initApp() {
     `).join("");
   }
 
-  window.deleteStudentCertificate = function(id) {
+  window.deleteStudentCertificate = async function(id) {
     if (confirm("Delete certificate credentials logs?")) {
-      window.placementStore.deleteCertificate(id);
-      renderCertificates();
+      await window.placementStore.deleteCertificate(id);
+      await renderCertificates();
       showToast("Certificate deleted.", "error");
     }
   };
 
-  document.getElementById("add-certificate-form").addEventListener("submit", (e) => {
+  document.getElementById("add-certificate-form").addEventListener("submit", async (e) => {
     e.preventDefault();
     const name = document.getElementById("cert-title-input").value.trim();
     const issuer = document.getElementById("cert-issuer-input").value.trim();
     const category = document.getElementById("cert-category-input").value;
 
-    window.placementStore.addCertificate(name, issuer, category);
+    await window.placementStore.addCertificate(name, issuer, category);
     document.getElementById("add-certificate-form").reset();
-    renderCertificates();
+    await renderCertificates();
     showToast("Certificate logged successfully!");
   });
 
@@ -906,8 +912,8 @@ function initApp() {
     });
   });
 
-  function renderStudentResumes() {
-    const data = window.placementStore.getResumeData();
+  async function renderStudentResumes() {
+    const data = await window.placementStore.getResumeData();
     document.getElementById("res-form-name").value = data.name;
     document.getElementById("res-form-email").value = data.email;
     document.getElementById("res-form-phone").value = data.phone;
@@ -920,10 +926,10 @@ function initApp() {
     document.getElementById("res-form-experience").value = data.experience;
     document.getElementById("res-form-projects").value = data.projects;
 
-    refreshResumePreview();
+    await refreshResumePreview();
   }
 
-  document.getElementById("save-resume-btn-field").addEventListener("click", () => {
+  document.getElementById("save-resume-btn-field").addEventListener("click", async () => {
     const data = {
       name: document.getElementById("res-form-name").value.trim(),
       email: document.getElementById("res-form-email").value.trim(),
@@ -937,13 +943,13 @@ function initApp() {
       experience: document.getElementById("res-form-experience").value.trim(),
       projects: document.getElementById("res-form-projects").value.trim(),
     };
-    window.placementStore.saveResumeData(data);
-    refreshResumePreview();
+    await window.placementStore.saveResumeData(data);
+    await refreshResumePreview();
     showToast("Resume template preview reloaded.");
   });
 
-  function refreshResumePreview() {
-    const data = window.placementStore.getResumeData();
+  async function refreshResumePreview() {
+    const data = await window.placementStore.getResumeData();
     const preview = document.getElementById("resume-print-area");
     preview.className = `resume-preview-panel resume-${selectedTemplate}`;
 
@@ -1034,8 +1040,8 @@ function initApp() {
   let currentQuizIndex = 0;
   let quizAnswerState = {}; // questionIndex -> selectedOptionIndex
 
-  function renderStudentPrep() {
-    activeQuizQuestions = window.placementStore.getPrepMCQ();
+  async function renderStudentPrep() {
+    activeQuizQuestions = await window.placementStore.getPrepMCQ();
     currentQuizIndex = 0;
     quizAnswerState = {};
     document.getElementById("quiz-score-badge").style.display = "none";
@@ -1156,8 +1162,8 @@ function initApp() {
   });
 
   // --- FORUMS MODULE ---
-  function renderStudentForum() {
-    const forum = window.placementStore.getForum();
+  async function renderStudentForum() {
+    const forum = await window.placementStore.getForum();
     const list = document.getElementById("forum-threads-list");
 
     if (forum.length === 0) {
@@ -1217,45 +1223,45 @@ function initApp() {
     }
   };
 
-  window.likeForumThread = function(id) {
-    const updated = window.placementStore.likeForumThread(id);
+  window.likeForumThread = async function(id) {
+    const updated = await window.placementStore.likeForumThread(id);
     if (updated) {
       document.getElementById(`likes-count-${id}`).textContent = `${updated.likes} Likes`;
       showToast("Thread upvoted!");
     }
   };
 
-  window.submitForumReply = function(id) {
+  window.submitForumReply = async function(id) {
     const input = document.getElementById(`reply-input-${id}`);
     const content = input.value.trim();
     if (!content) return;
 
     // Retrieve active profile name
     const profile = window.placementStore.getUserProfile();
-    const updated = window.placementStore.addForumReply(id, content, `${profile.name} (Student)`);
+    const updated = await window.placementStore.addForumReply(id, content, `${profile.name} (Student)`);
     if (updated) {
       input.value = "";
-      renderStudentForum();
+      await renderStudentForum();
       document.getElementById(`replies-section-${id}`).style.display = "block";
       showToast("Response posted!");
     }
   };
 
-  document.getElementById("new-thread-form").addEventListener("submit", (e) => {
+  document.getElementById("new-thread-form").addEventListener("submit", async (e) => {
     e.preventDefault();
     const title = document.getElementById("thread-title-input").value.trim();
     const content = document.getElementById("thread-content-input").value.trim();
     const profile = window.placementStore.getUserProfile();
 
-    window.placementStore.addForumThread(title, content, `${profile.name} (${profile.branch.split(" ")[0]})`);
+    await window.placementStore.addForumThread(title, content, `${profile.name} (${profile.branch.split(" ")[0]})`);
     document.getElementById("new-thread-form").reset();
-    renderStudentForum();
+    await renderStudentForum();
     showToast("Ecosystem thread published!");
   });
 
   // --- CALENDAR RENDERER ---
-  function renderStudentCalendar() {
-    const events = window.placementStore.getEvents();
+  async function renderStudentCalendar() {
+    const events = await window.placementStore.getEvents();
     const grid = document.getElementById("calendar-days-grid");
     const monthLabel = document.getElementById("calendar-month-label");
     
@@ -1316,12 +1322,14 @@ function initApp() {
 
   // --- 3. RECRUITER VIEWS ---
 
-  function renderRecruiterCandidates() {
-    const apps = window.placementStore.getApplications();
+  // --- 3. RECRUITER VIEWS ---
+
+  async function renderRecruiterCandidates() {
+    const apps = await window.placementStore.getApplications();
     const list = document.getElementById("recruiter-apps-list");
 
     // Stats
-    const stats = window.placementStore.getStats();
+    const stats = await window.placementStore.getStats();
     document.getElementById("stat-total-jobs").textContent = stats.totalJobs;
     document.getElementById("stat-total-apps").textContent = stats.totalApplications;
     document.getElementById("stat-placed-count").textContent = stats.placedCount - 420; // Subtract seed offset
@@ -1368,8 +1376,8 @@ function initApp() {
     }).join("");
   }
 
-  window.openRecruiterStatusModal = function(appId) {
-    const apps = window.placementStore.getApplications();
+  window.openRecruiterStatusModal = async function(appId) {
+    const apps = await window.placementStore.getApplications();
     const app = apps.find(a => a.id === appId);
     if (!app) return;
 
@@ -1381,6 +1389,20 @@ function initApp() {
     document.getElementById("status-update-modal").classList.add("active");
   };
 
+  const saveStatusBtn = document.getElementById("save-status-btn");
+  if (saveStatusBtn) {
+    saveStatusBtn.addEventListener("click", async () => {
+      const appId = document.getElementById("status-modal-app-id").value;
+      const status = document.getElementById("status-modal-select").value;
+      const comment = document.getElementById("status-modal-comment").value.trim();
+
+      await window.placementStore.updateApplicationStatus(appId, status, comment);
+      closeModal("status-update-modal");
+      showToast("Evaluation stage advanced.");
+      await renderRecruiterCandidates();
+    });
+  }
+
   // Recruiter profile edit
   document.getElementById("recruiter-profile-form").addEventListener("submit", (e) => {
     e.preventDefault();
@@ -1390,7 +1412,7 @@ function initApp() {
 
   // --- 4. TPO VIEWS ---
 
-  function renderTpoApprovals() {
+  async function renderTpoApprovals() {
     const list = document.getElementById("tpo-student-approvals-list");
     const profile = window.placementStore.getUserProfile();
     
@@ -1424,19 +1446,19 @@ function initApp() {
     `).join("");
   }
 
-  window.toggleStudentEligibility = function(idx, currentStatus) {
+  window.toggleStudentEligibility = async function(idx, currentStatus) {
     if (idx === 0) {
       // Target current session user
       const profile = window.placementStore.getUserProfile();
       profile.eligible = !currentStatus;
-      window.placementStore.saveUserProfile(profile);
+      await window.placementStore.saveUserProfile(profile);
     }
     showToast("Student verification status toggled.");
-    renderTpoApprovals();
+    await renderTpoApprovals();
   };
 
   // Schedule Drive Form Submit
-  document.getElementById("tpo-drive-form").addEventListener("submit", (e) => {
+  document.getElementById("tpo-drive-form").addEventListener("submit", async (e) => {
     e.preventDefault();
     const title = document.getElementById("drive-title").value.trim();
     const date = document.getElementById("drive-date").value;
@@ -1447,12 +1469,12 @@ function initApp() {
     const noticeText = document.getElementById("drive-notice-text").value.trim();
 
     // 1. Add event to calendar
-    window.placementStore.addEvent({
+    await window.placementStore.addEvent({
       title, date, time, venue, eligibility, seats, deadline: date
     });
 
     // 2. Broadcast notice board alert
-    window.placementStore.addNotice({
+    await window.placementStore.addNotice({
       title: `${title} Broadcast`,
       text: noticeText,
       type: "drive"
@@ -1466,8 +1488,8 @@ function initApp() {
 
   // --- 5. ADMINISTRATOR VIEWS ---
 
-  function renderAdminUsers() {
-    const jobs = window.placementStore.getJobs();
+  async function renderAdminUsers() {
+    const jobs = await window.placementStore.getJobs();
     const list = document.getElementById("admin-jobs-list-table");
 
     list.innerHTML = jobs.map(j => `
@@ -1486,10 +1508,10 @@ function initApp() {
     `).join("");
   }
 
-  window.adminDeleteJob = function(id) {
+  window.adminDeleteJob = async function(id) {
     if (confirm("Delete this vacancy listing permanently from college records?")) {
-      window.placementStore.deleteJob(id);
-      renderAdminUsers();
+      await window.placementStore.deleteJob(id);
+      await renderAdminUsers();
       showToast("Job record removed.", "error");
     }
   };

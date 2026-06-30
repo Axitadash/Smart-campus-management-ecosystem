@@ -228,6 +228,82 @@ document.addEventListener('DOMContentLoaded', () => {
   students.forEach(s => migrateStudentAttendance(s));
   localStorage.setItem('students', JSON.stringify(students));
 
+  const saveStudentToDatabase = async (studentPayload) => {
+    try {
+      await fetch('/api/portal/students', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({
+          roll: studentPayload.roll,
+          name: studentPayload.name,
+          email: studentPayload.email,
+          branch: studentPayload.branch === "CSE" ? "Computer Science" : (studentPayload.branch === "IT" ? "Information Technology" : (studentPayload.branch === "ETC" ? "Electronics" : (studentPayload.branch === "ME" ? "Mechanical" : (studentPayload.branch === "CE" ? "Civil" : studentPayload.branch)))),
+          cgpa: parseFloat(studentPayload.cgpa) || 8.5,
+          backlogs: studentPayload.backlogs || 0,
+          attendance: parseInt(studentPayload.attendance) || 85,
+          status: studentPayload.status || 'Active'
+        })
+      });
+    } catch (err) {
+      console.error("Failed to persist student to MySQL database: ", err);
+    }
+  };
+
+  const fetchStudentsFromDatabase = async () => {
+    try {
+      const res = await fetch('/api/portal/students');
+      const dbStudents = await res.json();
+      
+      const mapped = dbStudents.map(s => {
+        let grades = { DAA: 9, CD: 8, SE: 9, OT: 8 };
+        if (s.grades) {
+          try { grades = typeof s.grades === 'string' ? JSON.parse(s.grades) : s.grades; } catch (e) {}
+        }
+        let feeDetails = { total: 45000, paid: 45000, dues: 0, transactions: [{ date: "2026-01-10", amount: 45000, status: "Success", receiptId: "PMEC-REC-1092" }] };
+        if (s.fee_details) {
+          try { feeDetails = typeof s.fee_details === 'string' ? JSON.parse(s.fee_details) : s.fee_details; } catch (e) {}
+        }
+        let uploadedDocs = [{ name: "JEE_Rank_Card.pdf", date: "2026-06-15" }];
+        if (s.uploaded_docs) {
+          try { uploadedDocs = typeof s.uploaded_docs === 'string' ? JSON.parse(s.uploaded_docs) : s.uploaded_docs; } catch (e) {}
+        }
+        
+        return {
+          name: s.name,
+          roll: s.roll_number,
+          email: s.email,
+          branch: s.department === "Computer Science" ? "CSE" : (s.department === "Information Technology" ? "IT" : (s.department === "Electronics" ? "ETC" : (s.department === "Mechanical" ? "ME" : (s.department === "Civil" ? "CE" : s.department)))),
+          semester: s.semester || "6",
+          cgpa: parseFloat(s.gpa).toFixed(2),
+          attendance: s.classes_attended.toString(),
+          classesAttended: s.classes_attended,
+          classesHeld: s.classes_held || 100,
+          status: s.status || "Active",
+          password: s.password || "pmec123",
+          grades,
+          feeDetails,
+          uploadedDocs
+        };
+      });
+
+      students.length = 0;
+      mapped.forEach(st => {
+        migrateStudentAttendance(st);
+        students.push(st);
+      });
+      
+      localStorage.setItem('students', JSON.stringify(students));
+      if (typeof renderStudents === 'function') {
+        renderStudents();
+      }
+    } catch (err) {
+      console.error("Failed to load students from central MySQL backend: ", err);
+    }
+  };
+
+  // Run async load from database on startup
+  fetchStudentsFromDatabase();
+
   // ==========================================
   // 2. SPA View Switching Logic
   // ==========================================
@@ -883,6 +959,64 @@ document.addEventListener('DOMContentLoaded', () => {
     if (hubTotalStudents) hubTotalStudents.textContent = totalCount;
   };
 
+  const syncRegisteredStudentToDatabase = () => {
+    if (!window.placementStore || !window.placementStore.getUserProfile) return;
+    const profile = window.placementStore.getUserProfile();
+    if (!profile || !profile.roll) return;
+
+    // Load active students from localStorage
+    let localStudents = JSON.parse(localStorage.getItem('students')) || [];
+    if (localStudents.length === 0) {
+      localStudents = [...defaultStudents];
+    }
+
+    const attendanceVal = parseInt(profile.attendance) || 85;
+
+    const updatedStudentData = {
+      name: profile.name || "Axit Kumar",
+      roll: profile.roll,
+      branch: profile.branch ? (profile.branch.includes("Computer") ? "CSE" : (profile.branch.includes("Electronics") ? "ETC" : (profile.branch.includes("Electrical") ? "EE" : (profile.branch.includes("Mech") ? "ME" : "CSE")))) : "CSE",
+      semester: "6", // default semester
+      cgpa: parseFloat(profile.cgpa) ? parseFloat(profile.cgpa).toFixed(2) : "8.85",
+      attendance: attendanceVal.toString(),
+      status: "Active",
+      email: profile.email || "student@pmec.ac.in",
+      password: "pmec123",
+      classesAttended: attendanceVal,
+      classesHeld: 100,
+      grades: { DAA: 9, CD: 9, SE: 9, OT: 8 },
+      feeDetails: { total: 45000, paid: 45000, dues: 0, transactions: [{ date: "2026-01-10", amount: 45000, status: "Success", receiptId: "PMEC-REC-1092" }] },
+      uploadedDocs: [{ name: "JEE_Rank_Card.pdf", date: "2026-06-15" }]
+    };
+
+    // Check if student already exists in the roster by roll number
+    const existingStudentIndex = localStudents.findIndex(s => s.roll === profile.roll);
+    
+    if (existingStudentIndex !== -1) {
+      localStudents[existingStudentIndex] = {
+        ...localStudents[existingStudentIndex],
+        ...updatedStudentData
+      };
+    } else {
+      localStudents.unshift(updatedStudentData);
+    }
+
+    // Save back to localStorage and local students reference
+    localStorage.setItem('students', JSON.stringify(localStudents));
+    
+    // Mutate parent closure students array
+    students.length = 0;
+    localStudents.forEach(s => students.push(s));
+    
+    // Trigger render
+    if (typeof renderStudents === 'function') {
+      renderStudents();
+    }
+  };
+
+  // Expose globally
+  window.syncRegisteredStudentToDatabase = syncRegisteredStudentToDatabase;
+
   const renderStudents = () => {
     studentTableBody.innerHTML = '';
     const query = searchInput.value.toLowerCase().trim();
@@ -1006,7 +1140,7 @@ document.addEventListener('DOMContentLoaded', () => {
     return valid;
   };
 
-  studentForm.addEventListener('submit', (e) => {
+  studentForm.addEventListener('submit', async (e) => {
     e.preventDefault();
     const inputs = studentForm.querySelectorAll('input, select');
     let formValid = true;
@@ -1038,7 +1172,7 @@ document.addEventListener('DOMContentLoaded', () => {
       }
     }
 
-
+    let studentToSave = null;
 
     if (originalRollVal) {
       const idx = students.findIndex(s => s.roll === originalRollVal);
@@ -1055,6 +1189,7 @@ document.addEventListener('DOMContentLoaded', () => {
           status: statusVal
         };
         migrateStudentAttendance(students[idx]);
+        studentToSave = students[idx];
         logEvent(`Student record updated. Roll: ${rollVal}`, 'info');
       }
     } else {
@@ -1093,11 +1228,14 @@ document.addEventListener('DOMContentLoaded', () => {
       };
       migrateStudentAttendance(payload);
       students.push(payload);
+      studentToSave = payload;
       logEvent(`Added new student record. Roll: ${rollVal}`, 'success');
     }
 
-    localStorage.setItem('students', JSON.stringify(students));
-    renderStudents();
+    if (studentToSave) {
+      await saveStudentToDatabase(studentToSave);
+      await fetchStudentsFromDatabase();
+    }
     closeStudentModal();
   });
 
@@ -1119,13 +1257,18 @@ document.addEventListener('DOMContentLoaded', () => {
   const confirmDeleteBtn = document.getElementById('confirmDeleteBtn');
 
   cancelDeleteBtn.addEventListener('click', () => confirmModal.classList.remove('active'));
-  confirmDeleteBtn.addEventListener('click', () => {
+  confirmDeleteBtn.addEventListener('click', async () => {
     const rollToDelete = deleteRollHolder.value;
-    students = students.filter(s => s.roll !== rollToDelete);
-    localStorage.setItem('students', JSON.stringify(students));
+    try {
+      await fetch(`/api/portal/students/${rollToDelete}`, {
+        method: 'DELETE'
+      });
+    } catch (err) {
+      console.error("Failed to delete student from database: ", err);
+    }
+    await fetchStudentsFromDatabase();
     logEvent(`Deleted student record. Roll: ${rollToDelete}`, 'warn');
     confirmModal.classList.remove('active');
-    renderStudents();
   });
 
   // Profile Card displays bindings
@@ -3023,6 +3166,10 @@ document.addEventListener('DOMContentLoaded', () => {
 
     // Unified selector synchronizer
     function syncRoleStates(selectedRole) {
+      if (typeof syncRegisteredStudentToDatabase === 'function') {
+        syncRegisteredStudentToDatabase();
+      }
+
       // 1. Sync Placement Portal role switcher
       if (innerPlacementSelect) {
         innerPlacementSelect.value = selectedRole;
@@ -3030,9 +3177,46 @@ document.addEventListener('DOMContentLoaded', () => {
       }
       renderPlacementTabs(selectedRole);
 
+      // Determine display credentials based on role
+      let displayName = "Admin AXIT";
+      let displayRole = "Super Administrator";
+      
+      if (selectedRole === "student") {
+        let studentName = "Student";
+        if (window.placementStore && window.placementStore.getUserProfile) {
+          const profile = window.placementStore.getUserProfile();
+          if (profile && profile.name) {
+            studentName = profile.name;
+          }
+        }
+        displayName = studentName;
+        displayRole = "Student Workspace";
+      } else if (selectedRole === "tpo") {
+        displayName = "Placement Officer";
+        displayRole = "TPO/Faculty Workspace";
+      } else if (selectedRole === "recruiter") {
+        displayName = "Recruiter";
+        displayRole = "Recruiter Workspace";
+      } else if (selectedRole === "admin") {
+        displayName = "Admin AXIT";
+        displayRole = "Super Administrator";
+      } else {
+        displayName = "Guest User";
+        displayRole = "Visitor";
+      }
+
+      // Update global header details
+      const globalNameEl = document.getElementById("global-user-name");
+      const globalRoleEl = document.getElementById("global-user-role");
+      if (globalNameEl) globalNameEl.textContent = displayName;
+      if (globalRoleEl) globalRoleEl.textContent = displayRole;
+
       // 2. Sync React App credentials in localStorage
       const mappedUserObj = reactRoleMap[selectedRole];
       if (mappedUserObj) {
+        if (selectedRole === "student") {
+          mappedUserObj.username = displayName;
+        }
         localStorage.setItem("user", JSON.stringify(mappedUserObj));
       } else {
         localStorage.removeItem("user");
@@ -3050,6 +3234,9 @@ document.addEventListener('DOMContentLoaded', () => {
         reportsIframe.src = `/analytics/index.html?tab=${currentTab}&t=${Date.now()}`;
       }
     }
+
+    // Expose sync globally so child files can trigger updates on edit
+    window.syncRoleStates = syncRoleStates;
 
     globalSelect.addEventListener("change", (e) => {
       syncRoleStates(e.target.value);
