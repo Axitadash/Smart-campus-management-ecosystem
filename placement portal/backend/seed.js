@@ -87,7 +87,8 @@ const seed = async () => {
         password VARCHAR(100) DEFAULT 'pmec123',
         grades JSON DEFAULT NULL,
         fee_details JSON DEFAULT NULL,
-        uploaded_docs JSON DEFAULT NULL
+        uploaded_docs JSON DEFAULT NULL,
+        online_registered TINYINT DEFAULT 0
       )
     `);
 
@@ -324,6 +325,8 @@ const seed = async () => {
     // Seed Users
     await pool.query('INSERT INTO users (username, password, email, role_id) VALUES (?, ?, ?, ?)', 
       ['admin', 'admin123', 'admin@smartcampus.edu', adminRole.insertId]);
+    await pool.query('INSERT INTO users (username, password, email, role_id) VALUES (?, ?, ?, ?)', 
+      ['admin123@gmail.com', 'SCME@123', 'admin123@gmail.com', adminRole.insertId]);
     await pool.query('INSERT INTO users (username, password, email, role_id) VALUES (?, ?, ?, ?)', 
       ['teacher', 'teacher123', 'teacher@smartcampus.edu', teacherRole.insertId]);
     await pool.query('INSERT INTO users (username, password, email, role_id) VALUES (?, ?, ?, ?)', 

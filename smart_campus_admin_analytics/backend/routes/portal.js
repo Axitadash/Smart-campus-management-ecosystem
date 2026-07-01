@@ -36,6 +36,13 @@ router.get('/profile/:roll', async (req, res) => {
         ]
       );
       
+      await pool.query(
+        `INSERT INTO users (username, password, email, role_id) 
+         VALUES (?, ?, ?, (SELECT id FROM roles WHERE name = 'Student' LIMIT 1))
+         ON DUPLICATE KEY UPDATE email = VALUES(email)`,
+        [defaultProfile.roll_number, defaultProfile.password, defaultProfile.email]
+      );
+      
       return res.json({
         ...defaultProfile,
         eligible: true,
@@ -594,9 +601,14 @@ router.post('/students', async (req, res) => {
     if (existing.length > 0) {
       await pool.query(
         `UPDATE students 
-         SET name = ?, email = ?, department = ?, gpa = ?, backlogs = ?, classes_attended = ?, status = ?
+         SET name = ?, email = ?, department = ?, gpa = ?, backlogs = ?, classes_attended = ?, status = ?, online_registered = 1
          WHERE roll_number = ?`,
         [name, email, branch, cleanCgpa, parseInt(backlogs) || 0, cleanAttendance, status || 'Active', roll]
+      );
+
+      await pool.query(
+        `UPDATE users SET email = ? WHERE username = ?`,
+        [email, roll]
       );
     } else {
       const grades = JSON.stringify({ DAA: 9, CD: 8, SE: 9, OT: 8 });
@@ -604,13 +616,20 @@ router.post('/students', async (req, res) => {
       const uploadedDocs = JSON.stringify([{ name: "JEE_Rank_Card.pdf", date: "2026-06-15" }]);
       
       await pool.query(
-        `INSERT INTO students (roll_number, name, department, gpa, academic_year, semester, classes_attended, classes_held, email, password, status, grades, fee_details, uploaded_docs) 
-         VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)`,
+        `INSERT INTO students (roll_number, name, department, gpa, academic_year, semester, classes_attended, classes_held, email, password, status, grades, fee_details, uploaded_docs, online_registered) 
+         VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, 1)`,
         [
           roll, name, branch || 'Computer Science', cleanCgpa, '2025-2026', '6',
           cleanAttendance, 100, email || `${roll.toLowerCase()}@pmec.ac.in`, 'pmec123', status || 'Active',
           grades, feeDetails, uploadedDocs
         ]
+      );
+
+      await pool.query(
+        `INSERT INTO users (username, password, email, role_id) 
+         VALUES (?, ?, ?, (SELECT id FROM roles WHERE name = 'Student' LIMIT 1))
+         ON DUPLICATE KEY UPDATE email = VALUES(email)`,
+        [roll, 'pmec123', email || `${roll.toLowerCase()}@pmec.ac.in`]
       );
     }
 
@@ -676,6 +695,85 @@ router.get('/stats/:roll', async (req, res) => {
   } catch (err) {
     console.error(err);
     res.status(500).json({ error: 'Server error loading stats' });
+  }
+});
+
+// ==========================================
+// 12. Administrative Portal Auth & Data
+// ==========================================
+router.post('/admin/register', async (req, res) => {
+  try {
+    const { username, email, password } = req.body;
+    
+    const [existing] = await pool.query('SELECT id FROM users WHERE username = ? OR email = ?', [username, email]);
+    if (existing.length > 0) {
+      return res.status(400).json({ error: 'Username or Email already registered' });
+    }
+
+    const [roles] = await pool.query('SELECT id FROM roles WHERE name = ?', ['Admin']);
+    if (roles.length === 0) {
+      return res.status(500).json({ error: 'Admin role not found in system' });
+    }
+    const adminRoleId = roles[0].id;
+
+    await pool.query(
+      'INSERT INTO users (username, email, password, role_id, is_active) VALUES (?, ?, ?, ?, 1)',
+      [username, email, password, adminRoleId]
+    );
+
+    res.json({ success: true, message: 'Administrator registered successfully' });
+  } catch (err) {
+    console.error(err);
+    res.status(500).json({ error: 'Server error registering administrator' });
+  }
+});
+
+router.post('/admin/login', async (req, res) => {
+  try {
+    const { email, password } = req.body;
+
+    const [users] = await pool.query(
+      `SELECT u.*, r.name as roleName 
+       FROM users u 
+       JOIN roles r ON u.role_id = r.id 
+       WHERE (u.email = ? OR u.username = ?) AND u.password = ? AND r.name = 'Admin'`,
+      [email, email, password]
+    );
+
+    if (users.length === 0) {
+      return res.status(401).json({ error: 'Invalid admin credentials' });
+    }
+
+    res.json({ success: true, username: users[0].username, email: users[0].email });
+  } catch (err) {
+    console.error(err);
+    res.status(500).json({ error: 'Server error during administrator login' });
+  }
+});
+
+router.get('/admin/data', async (req, res) => {
+  try {
+    const { adminUser } = req.query;
+    let studentsQuery = 'SELECT * FROM students ORDER BY id DESC';
+    if (adminUser === 'admin123@gmail.com') {
+      studentsQuery = 'SELECT * FROM students WHERE online_registered = 1 ORDER BY id DESC';
+    }
+    const [students] = await pool.query(studentsQuery);
+
+    const [users] = await pool.query(
+      `SELECT u.id, u.username, u.email, u.is_active, r.name as roleName 
+       FROM users u 
+       LEFT JOIN roles r ON u.role_id = r.id 
+       ORDER BY u.id DESC`
+    );
+
+    res.json({
+      students,
+      users
+    });
+  } catch (err) {
+    console.error(err);
+    res.status(500).json({ error: 'Server error fetching administrator portal dashboard data' });
   }
 });
 

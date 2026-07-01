@@ -242,28 +242,33 @@ section {
   display: block;
 }
 
-/* Body modifiers when dashboard or student portal view is active */
 body.dashboard-active .navbar,
-body.student-portal-active .navbar {
+body.student-portal-active .navbar,
+body.admin-portal-active .navbar {
   display: none !important;
 }
 
 body.dashboard-active main,
-body.student-portal-active main {
+body.student-portal-active main,
+body.admin-portal-active main {
   padding-top: 0 !important;
 }
 
 /* Hide admin sidebar, header, and student management sub-tabs for direct student access */
 body.student-portal-active .sidebar,
-body.student-portal-active .dash-header {
+body.student-portal-active .dash-header,
+body.admin-portal-active .sidebar,
+body.admin-portal-active .dash-header {
   display: none !important;
 }
 
-body.student-portal-active .main-panel {
+body.student-portal-active .main-panel,
+body.admin-portal-active .main-panel {
   margin-left: 0 !important;
 }
 
-body.student-portal-active #student-management-section > .sub-tabs-nav {
+body.student-portal-active #student-management-section > .sub-tabs-nav,
+body.admin-portal-active #student-management-section > .sub-tabs-nav {
   display: none !important;
 }
 

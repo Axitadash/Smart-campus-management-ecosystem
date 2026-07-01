@@ -320,6 +320,7 @@ document.addEventListener('DOMContentLoaded', () => {
       dashboardView.classList.add('active');
       document.body.classList.add('dashboard-active');
       document.body.classList.remove('student-portal-active');
+      document.body.classList.remove('admin-portal-active');
       
       // Reset sidebar collapsed on entering dashboard
       sidebar.classList.remove('active');
@@ -338,6 +339,7 @@ document.addEventListener('DOMContentLoaded', () => {
       landingView.classList.remove('active');
       dashboardView.classList.add('active'); // Dashboard view container must be active
       document.body.classList.remove('dashboard-active');
+      document.body.classList.remove('admin-portal-active');
       document.body.classList.add('student-portal-active'); // Applies student-only styles
       
       // Activate student-management module in sidebar
@@ -355,14 +357,36 @@ document.addEventListener('DOMContentLoaded', () => {
       window.scrollTo(0, 0);
       updateStudentPortalUI(); // Trigger portal state updates
       logEvent('Student Portal loaded.', 'info');
+    } else if (viewName === 'admin-portal') {
+      landingView.classList.remove('active');
+      dashboardView.classList.add('active');
+      document.body.classList.remove('dashboard-active');
+      document.body.classList.remove('student-portal-active');
+      document.body.classList.add('admin-portal-active');
+
+      // Activate placement-portal module in sidebar
+      const placementPortalBtn = document.querySelector('.menu-item[data-module="placement-portal"]');
+      if (placementPortalBtn) {
+        placementPortalBtn.click();
+      }
+
+      if (window.switchPanel) {
+        window.switchPanel('portal-admin');
+      }
+
+      window.scrollTo(0, 0);
+      logEvent('Admin Portal loaded.', 'info');
     } else {
       dashboardView.classList.remove('active');
       landingView.classList.add('active');
       document.body.classList.remove('dashboard-active');
       document.body.classList.remove('student-portal-active');
+      document.body.classList.remove('admin-portal-active');
       window.scrollTo(0, 0);
     }
   };
+
+  window.switchView = switchView;
 
   // Nav dashboard button click
   navDashboardBtn.addEventListener('click', (e) => {
@@ -375,6 +399,15 @@ document.addEventListener('DOMContentLoaded', () => {
     navStudentPortalBtn.addEventListener('click', (e) => {
       e.preventDefault();
       switchView('student-portal');
+    });
+  }
+
+  // Nav admin portal button click
+  const navAdminPortalBtn = document.getElementById('navAdminPortalBtn');
+  if (navAdminPortalBtn) {
+    navAdminPortalBtn.addEventListener('click', (e) => {
+      e.preventDefault();
+      switchView('admin-portal');
     });
   }
 
@@ -2240,12 +2273,14 @@ document.addEventListener('DOMContentLoaded', () => {
           SE: { attended: 0, held: 0 },
           OT: { attended: 0, held: 0 }
         },
-        lastLoggedDate: {}
+        lastLoggedDate: {},
+        online_registered: true
       };
 
       migrateStudentAttendance(newStudentObj);
       students.push(newStudentObj);
       localStorage.setItem('students', JSON.stringify(students));
+      saveStudentToDatabase(newStudentObj);
       sessionStorage.setItem('currentStudentRoll', roll);
 
       portalRegisterForm.reset();

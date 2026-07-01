@@ -251,6 +251,9 @@ function initApp() {
       case "admin-users":
         renderAdminUsers();
         break;
+      case "portal-admin":
+        if (window.renderPortalAdmin) window.renderPortalAdmin();
+        break;
       default:
         break;
     }
@@ -770,6 +773,27 @@ function initApp() {
     showToast("Profile credentials updated successfully!");
   });
 
+  const saveStudentToDatabase = async (studentPayload) => {
+    try {
+      await fetch('/api/portal/students', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({
+          roll: studentPayload.roll,
+          name: studentPayload.name,
+          email: studentPayload.email,
+          branch: studentPayload.branch === "CSE" ? "Computer Science" : (studentPayload.branch === "IT" ? "Information Technology" : (studentPayload.branch === "ETC" ? "Electronics" : (studentPayload.branch === "ME" ? "Mechanical" : (studentPayload.branch === "CE" ? "Civil" : studentPayload.branch)))),
+          cgpa: parseFloat(studentPayload.cgpa) || 8.5,
+          backlogs: parseInt(studentPayload.backlogs) || 0,
+          attendance: parseInt(studentPayload.attendance) || 85,
+          status: 'Active'
+        })
+      });
+    } catch (err) {
+      console.error("Failed to persist student to MySQL database: ", err);
+    }
+  };
+
   // Initial Student Registration Form Submit
   const regForm = document.getElementById("student-reg-form");
   if (regForm) {
@@ -797,10 +821,12 @@ function initApp() {
         attendance: attendance || "85%",
         profileComplete: 90,
         eligible: eligibleVal === "true" || eligibleVal === true,
-        isNewProfile: false
+        isNewProfile: false,
+        online_registered: true
       };
 
       window.placementStore.saveUserProfile(profile);
+      saveStudentToDatabase(profile);
 
       // Sync resume builder
       const resData = window.placementStore.getResumeData();
@@ -1551,6 +1577,409 @@ function initApp() {
     document.getElementById(modalId).classList.remove("active");
   };
 
+  function setupAdminPortal() {
+    const heroAdminPortalBtn = document.getElementById('hero-admin-portal-btn');
+    const adminPortalAuthContainer = document.getElementById('adminPortalAuthContainer');
+    const adminPortalLoginCard = document.getElementById('adminPortalLoginCard');
+    const adminPortalRegisterCard = document.getElementById('adminPortalRegisterCard');
+    const adminPortalDashboardContainer = document.getElementById('adminPortalDashboardContainer');
+    const adminPortalLoginForm = document.getElementById('adminPortalLoginForm');
+    const adminPortalRegisterForm = document.getElementById('adminPortalRegisterForm');
+    const adminLoginErrorBanner = document.getElementById('adminLoginErrorBanner');
+    const adminRegisterErrorBanner = document.getElementById('adminRegisterErrorBanner');
+    const adminRegisterErrorText = document.getElementById('adminRegisterErrorText');
+    const toggleToAdminRegisterBtn = document.getElementById('toggleToAdminRegisterBtn');
+    const toggleToAdminLoginBtn = document.getElementById('toggleToAdminLoginBtn');
+    const adminPortalLogoutBtn = document.getElementById('adminPortalLogoutBtn');
+    const adminTabBtnStudents = document.getElementById('adminTabBtnStudents');
+    const adminTabBtnUsers = document.getElementById('adminTabBtnUsers');
+    const adminPortalTabStudents = document.getElementById('adminPortalTabStudents');
+    const adminPortalTabUsers = document.getElementById('adminPortalTabUsers');
+    const adminPortalStudentsSearch = document.getElementById('adminPortalStudentsSearch');
+    const adminPortalUsersSearch = document.getElementById('adminPortalUsersSearch');
+    const adminPortalBackToHomeBtn = document.getElementById('adminPortalBackToHomeBtn');
+    const adminPortalStudentDetailModal = document.getElementById('adminPortalStudentDetailModal');
+    const closeAdminPortalDetailModalBtn = document.getElementById('closeAdminPortalDetailModalBtn');
+    
+    if (toggleToAdminRegisterBtn) {
+      toggleToAdminRegisterBtn.addEventListener('click', (e) => {
+        e.preventDefault();
+        adminPortalLoginCard.classList.add('hidden');
+        adminPortalRegisterCard.classList.remove('hidden');
+      });
+    }
+    
+    if (toggleToAdminLoginBtn) {
+      toggleToAdminLoginBtn.addEventListener('click', (e) => {
+        e.preventDefault();
+        adminPortalRegisterCard.classList.add('hidden');
+        adminPortalLoginCard.classList.remove('hidden');
+      });
+    }
+    
+    if (heroAdminPortalBtn) {
+      heroAdminPortalBtn.addEventListener('click', () => {
+        switchPanel('portal-admin');
+      });
+    }
+    
+    document.querySelectorAll('.admin-portal-back-link').forEach(link => {
+      link.addEventListener('click', (e) => {
+        e.preventDefault();
+        switchPanel('guest-home');
+      });
+    });
+
+    if (adminPortalBackToHomeBtn) {
+      adminPortalBackToHomeBtn.addEventListener('click', () => {
+        switchPanel('guest-home');
+      });
+    }
+
+    if (closeAdminPortalDetailModalBtn) {
+      closeAdminPortalDetailModalBtn.addEventListener('click', () => {
+        adminPortalStudentDetailModal.style.display = 'none';
+      });
+    }
+
+    window.switchAdminPortalTab = function(tabName) {
+      if (tabName === 'students') {
+        adminTabBtnStudents.classList.add('active');
+        adminTabBtnUsers.classList.remove('active');
+        adminPortalTabStudents.classList.remove('hidden');
+        adminPortalTabUsers.classList.add('hidden');
+      } else {
+        adminTabBtnStudents.classList.remove('active');
+        adminTabBtnUsers.classList.add('active');
+        adminPortalTabStudents.classList.add('hidden');
+        adminPortalTabUsers.classList.remove('hidden');
+      }
+    };
+
+    if (adminTabBtnStudents) {
+      adminTabBtnStudents.addEventListener('click', () => switchAdminPortalTab('students'));
+    }
+    if (adminTabBtnUsers) {
+      adminTabBtnUsers.addEventListener('click', () => switchAdminPortalTab('users'));
+    }
+
+    if (adminPortalLoginForm) {
+      adminPortalLoginForm.addEventListener('submit', async (e) => {
+        e.preventDefault();
+        const email = document.getElementById('adminPortalLoginEmail').value.trim();
+        const password = document.getElementById('adminPortalLoginPassword').value.trim();
+        
+        if (!email || !password) return;
+
+        // Password SCME@123 rule
+        if (password !== 'SCME@123') {
+          adminLoginErrorBanner.querySelector('span').textContent = 'Access denied. Password must be SCME@123.';
+          adminLoginErrorBanner.classList.remove('hidden');
+          return;
+        }
+        
+        try {
+          const res = await fetch('/api/portal/admin/login', {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify({ email, password })
+          });
+          
+          if (!res.ok) {
+            adminLoginErrorBanner.querySelector('span').textContent = 'Invalid admin email or password.';
+            adminLoginErrorBanner.classList.remove('hidden');
+            return;
+          }
+          
+          const data = await res.json();
+          sessionStorage.setItem('currentAdminUser', data.username);
+          adminLoginErrorBanner.classList.add('hidden');
+          adminPortalLoginForm.reset();
+          updateAdminPortalUI();
+        } catch (err) {
+          console.warn("API unavailable, falling back to LocalStorage:", err);
+          const admins = JSON.parse(localStorage.getItem('admin_users') || '[]');
+          const matched = admins.find(a => a.username === username);
+          if (matched) {
+            sessionStorage.setItem('currentAdminUser', username);
+            adminLoginErrorBanner.classList.add('hidden');
+            adminPortalLoginForm.reset();
+            updateAdminPortalUI();
+          } else {
+            adminLoginErrorBanner.querySelector('span').textContent = 'Invalid username or password.';
+            adminLoginErrorBanner.classList.remove('hidden');
+          }
+        }
+      });
+    }
+
+    if (adminPortalRegisterForm) {
+      adminPortalRegisterForm.addEventListener('submit', async (e) => {
+        e.preventDefault();
+        const username = document.getElementById('adminPortalRegUsername').value.trim();
+        const email = document.getElementById('adminPortalRegEmail').value.trim();
+        const password = document.getElementById('adminPortalRegPassword').value.trim();
+        
+        if (!username || !email || !password) return;
+
+        // Password SCME@123 rule
+        if (password !== 'SCME@123') {
+          adminRegisterErrorText.textContent = 'Administrator password must be SCME@123.';
+          adminRegisterErrorBanner.classList.remove('hidden');
+          return;
+        }
+        
+        try {
+          const res = await fetch('/api/portal/admin/register', {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify({ username, email, password })
+          });
+          
+          if (!res.ok) {
+            const errData = await res.json();
+            adminRegisterErrorText.textContent = errData.error || 'Registration failed';
+            adminRegisterErrorBanner.classList.remove('hidden');
+            return;
+          }
+          
+          adminRegisterErrorBanner.classList.add('hidden');
+          adminPortalRegisterForm.reset();
+          adminPortalRegisterCard.classList.add('hidden');
+          adminPortalLoginCard.classList.remove('hidden');
+          alert('Administrator registered successfully! Please login with password: SCME@123.');
+        } catch (err) {
+          console.warn("API unavailable, registering admin in LocalStorage:", err);
+          const admins = JSON.parse(localStorage.getItem('admin_users') || '[]');
+          if (admins.some(a => a.username === username)) {
+            adminRegisterErrorText.textContent = 'Username already exists';
+            adminRegisterErrorBanner.classList.remove('hidden');
+            return;
+          }
+          admins.push({ username, email, password });
+          localStorage.setItem('admin_users', JSON.stringify(admins));
+          
+          adminRegisterErrorBanner.classList.add('hidden');
+          adminPortalRegisterForm.reset();
+          adminPortalRegisterCard.classList.add('hidden');
+          adminPortalLoginCard.classList.remove('hidden');
+          alert('Administrator registered successfully in offline mode! Login with password: SCME@123.');
+        }
+      });
+    }
+
+    if (adminPortalLogoutBtn) {
+      adminPortalLogoutBtn.addEventListener('click', () => {
+        sessionStorage.removeItem('currentAdminUser');
+        updateAdminPortalUI();
+      });
+    }
+
+    let cachedAdminData = { students: [], users: [] };
+    
+    if (adminPortalStudentsSearch) {
+      adminPortalStudentsSearch.addEventListener('input', () => {
+        filterAndRenderStudents(cachedAdminData.students);
+      });
+    }
+    
+    if (adminPortalUsersSearch) {
+      adminPortalUsersSearch.addEventListener('input', () => {
+        filterAndRenderUsers(cachedAdminData.users);
+      });
+    }
+
+    async function updateAdminPortalUI() {
+      const currentAdmin = sessionStorage.getItem('currentAdminUser');
+      if (!currentAdmin) {
+        adminPortalAuthContainer.classList.remove('hidden');
+        adminPortalDashboardContainer.classList.add('hidden');
+      } else {
+        adminPortalAuthContainer.classList.add('hidden');
+        adminPortalDashboardContainer.classList.remove('hidden');
+        
+        document.getElementById('adminPortalWelcomeTitle').textContent = `Welcome back, ${currentAdmin}!`;
+        
+        try {
+          const res = await fetch(`/api/portal/admin/data?adminUser=${encodeURIComponent(currentAdmin)}`);
+          if (res.ok) {
+            const data = await res.json();
+            cachedAdminData = data;
+            renderStatsAndData(data);
+          } else {
+            throw new Error("API data fetch failed");
+          }
+        } catch (err) {
+          console.warn("Falling back to local store for admin data:", err);
+          let students = window.placementStore ? window.placementStore.getStudents() : [];
+          if (currentAdmin === 'admin123@gmail.com') {
+            students = students.filter(s => s.online_registered);
+          }
+          const localAdmins = JSON.parse(localStorage.getItem('admin_users') || '[]');
+          const formattedUsers = localAdmins.map((u, index) => ({
+            id: index + 1,
+            username: u.username,
+            email: u.email,
+            roleName: 'Admin',
+            is_active: 1
+          }));
+          const data = { students, users: formattedUsers };
+          cachedAdminData = data;
+          renderStatsAndData(data);
+        }
+      }
+    }
+
+    function renderStatsAndData(data) {
+      document.getElementById('adminPortalStatStudents').textContent = data.students.length;
+      document.getElementById('adminPortalStatUsers').textContent = data.users.length;
+      
+      const placed = data.students.filter(s => s.placement_status === 'Placed' || s.gpa >= 8.5).length;
+      document.getElementById('adminPortalStatPlaced').textContent = placed;
+      
+      const totalAttendance = data.students.reduce((acc, s) => acc + (s.classes_attended || 0), 0);
+      const avgAttendance = data.students.length ? Math.round(totalAttendance / data.students.length) : 0;
+      document.getElementById('adminPortalStatAttendance').textContent = `${avgAttendance}%`;
+      
+      filterAndRenderStudents(data.students);
+      filterAndRenderUsers(data.users);
+    }
+
+    function showStudentCompleteDetails(s) {
+      document.getElementById('adminDetailStudentName').textContent = s.name || 'Student Candidate';
+      document.getElementById('adminDetailStudentRoll').textContent = `Roll Number: ${s.roll_number}`;
+      document.getElementById('adminDetailStudentEmail').textContent = s.email || 'student@pmec.ac.in';
+      document.getElementById('adminDetailStudentBranch').textContent = s.department || 'CSE';
+      document.getElementById('adminDetailStudentSem').textContent = `${s.semester || '6'}th Semester`;
+      document.getElementById('adminDetailStudentGPA').textContent = `${parseFloat(s.gpa).toFixed(2)} / 10.0`;
+      document.getElementById('adminDetailStudentAttendance').textContent = `${s.classes_attended || 85} / ${s.classes_held || 100} lectures`;
+      document.getElementById('adminDetailStudentStatus').textContent = s.status || 'Active';
+      
+      const gradesContainer = document.getElementById('adminDetailStudentGrades');
+      gradesContainer.innerHTML = '';
+      let grades = { DAA: 9, CD: 8, SE: 9, OT: 8 };
+      if (s.grades) {
+        try {
+          grades = typeof s.grades === 'string' ? JSON.parse(s.grades) : s.grades;
+        } catch (e) {}
+      }
+      Object.keys(grades).forEach(subject => {
+        const item = document.createElement('span');
+        item.style.cssText = 'padding: 6px 12px; background: rgba(255,255,255,0.03); border: var(--glass-border); border-radius: 6px; font-size: 0.8rem; font-weight: 600; color: var(--text-secondary);';
+        item.innerHTML = `${subject}: <strong style="color: var(--accent-secondary);">${grades[subject]}</strong>`;
+        gradesContainer.appendChild(item);
+      });
+      
+      const feesContainer = document.getElementById('adminDetailStudentFees');
+      feesContainer.innerHTML = '';
+      let feeDetails = { total: 45000, paid: 45000, dues: 0 };
+      if (s.fee_details) {
+        try {
+          feeDetails = typeof s.fee_details === 'string' ? JSON.parse(s.fee_details) : s.fee_details;
+        } catch (e) {}
+      }
+      
+      feesContainer.innerHTML = `
+        <div>
+          <span style="font-size: 0.75rem; color: var(--text-muted); display: block;">Total Fees</span>
+          <span style="font-weight: 600; color: var(--text-primary);">₹${feeDetails.total}</span>
+        </div>
+        <div>
+          <span style="font-size: 0.75rem; color: var(--text-muted); display: block;">Paid Fees</span>
+          <span style="font-weight: 600; color: var(--accent-success);">₹${feeDetails.paid}</span>
+        </div>
+        <div>
+          <span style="font-size: 0.75rem; color: var(--text-muted); display: block;">Dues Balance</span>
+          <span style="font-weight: 600; color: var(--accent-danger);">₹${feeDetails.dues}</span>
+        </div>
+      `;
+      
+      adminPortalStudentDetailModal.style.display = 'flex';
+    }
+
+    function filterAndRenderStudents(studentsList) {
+      const q = adminPortalStudentsSearch ? adminPortalStudentsSearch.value.toLowerCase().trim() : '';
+      const tbody = document.getElementById('adminPortalStudentsTableBody');
+      if (!tbody) return;
+      
+      tbody.innerHTML = '';
+      
+      const filtered = studentsList.filter(s => {
+        return (s.name || '').toLowerCase().includes(q) || 
+               (s.roll_number || '').toLowerCase().includes(q) || 
+               (s.department || '').toLowerCase().includes(q);
+      });
+      
+      if (filtered.length === 0) {
+        tbody.innerHTML = `<tr><td colspan="5" style="text-align: center; color: var(--text-muted);">No student registrations match search criteria</td></tr>`;
+        return;
+      }
+      
+      filtered.forEach(s => {
+        const tr = document.createElement('tr');
+        tr.innerHTML = `
+          <td>
+            <div style="font-weight: 700; color: var(--text-primary);">${s.name || 'Anonymous'}</div>
+            <div style="font-size: 0.75rem; color: var(--text-muted);">${s.roll_number}</div>
+          </td>
+          <td>${s.department || 'CSE'}</td>
+          <td>
+            <div style="font-weight: 600; color: var(--accent-primary);">${parseFloat(s.gpa).toFixed(2)} / 10.0</div>
+          </td>
+          <td>${s.classes_attended || 85}%</td>
+          <td style="display: flex; align-items: center; gap: 0.75rem;">
+            <span class="badge ${s.status === 'Active' ? 'badge-success' : 'badge-danger'}">${s.status || 'Active'}</span>
+            <button class="btn btn-secondary btn-small show-student-detail-btn" style="padding: 4px 10px; font-size: 0.72rem;">View Profile</button>
+          </td>
+        `;
+        
+        tr.querySelector('.show-student-detail-btn').addEventListener('click', (e) => {
+          e.stopPropagation();
+          showStudentCompleteDetails(s);
+        });
+
+        tbody.appendChild(tr);
+      });
+    }
+
+    function filterAndRenderUsers(usersList) {
+      const q = adminPortalUsersSearch ? adminPortalUsersSearch.value.toLowerCase().trim() : '';
+      const tbody = document.getElementById('adminPortalUsersTableBody');
+      if (!tbody) return;
+      
+      tbody.innerHTML = '';
+      
+      const filtered = usersList.filter(u => {
+        return (u.username || '').toLowerCase().includes(q) || 
+               (u.email || '').toLowerCase().includes(q) ||
+               (u.roleName || '').toLowerCase().includes(q);
+      });
+      
+      if (filtered.length === 0) {
+        tbody.innerHTML = `<tr><td colspan="5" style="text-align: center; color: var(--text-muted);">No users match search criteria</td></tr>`;
+        return;
+      }
+      
+      filtered.forEach(u => {
+        const tr = document.createElement('tr');
+        tr.innerHTML = `
+          <td>${u.id}</td>
+          <td><strong style="color: var(--text-primary);">${u.username}</strong></td>
+          <td>${u.email}</td>
+          <td>
+            <span style="font-weight: 600; color: var(--accent-secondary);">${u.roleName || 'Guest'}</span>
+          </td>
+          <td>
+            <span class="badge ${u.is_active ? 'badge-success' : 'badge-danger'}">${u.is_active ? 'Active' : 'Suspended'}</span>
+          </td>
+        `;
+        tbody.appendChild(tr);
+      });
+    }
+
+    window.renderPortalAdmin = updateAdminPortalUI;
+  }
+
   // Expose routing functions globally
   window.switchPanel = switchPanel;
   window.switchRole = function(role) {
@@ -1561,6 +1990,7 @@ function initApp() {
   };
 
   // Initial Bootup
+  setupAdminPortal();
   switchPanel("guest-home");
 }
 
