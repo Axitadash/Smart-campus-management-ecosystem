@@ -90,6 +90,171 @@ document.addEventListener('DOMContentLoaded', () => {
     return Math.max(1, Math.min(8, sem));
   };
 
+  const getSemesterLabel = (sem) => {
+    const roman = ["I", "II", "III", "IV", "V", "VI", "VII", "VIII"];
+    return roman[sem - 1] || sem;
+  };
+  const sanitizeSemester = (sem) => {
+    return Math.max(1, Math.min(8, sem));
+  };
+
+  const getSubjectsForBranchAndSemester = (branch, semester) => {
+    const sem = Number(semester) || 6;
+    const br = (branch || 'CSE').toUpperCase();
+    
+    if (br.includes('COMP') || br.includes('CSE') || br.includes('IT')) {
+      if (sem === 1 || sem === 2) {
+        return [
+          { code: "BEE", name: "Basic Electrical Engineering" },
+          { code: "MATH1", name: "Engineering Mathematics-I" },
+          { code: "PHY", name: "Engineering Physics" },
+          { code: "CP", name: "Programming in C" }
+        ];
+      } else if (sem === 3 || sem === 4) {
+        return [
+          { code: "DS", name: "Data Structures" },
+          { code: "COA", name: "Computer Organization & Architecture" },
+          { code: "DBMS", name: "Database Management Systems" },
+          { code: "OOP", name: "Object Oriented Programming" }
+        ];
+      } else if (sem === 5 || sem === 6) {
+        return [
+          { code: "DAA", name: "Design and Analysis of Algorithms" },
+          { code: "CD", name: "Compiler Design" },
+          { code: "SE", name: "Software Engineering" },
+          { code: "OT", name: "Optimization Techniques" }
+        ];
+      } else {
+        return [
+          { code: "CN", name: "Computer Networks" },
+          { code: "OS", name: "Operating Systems" },
+          { code: "AI", name: "Artificial Intelligence" },
+          { code: "CC", name: "Cloud Computing" }
+        ];
+      }
+    } else if (br.includes('ELECT') || br.includes('EE') || br.includes('EEE')) {
+      if (sem === 1 || sem === 2) {
+        return [
+          { code: "BME", name: "Basic Mechanical Engineering" },
+          { code: "MATH1", name: "Engineering Mathematics-I" },
+          { code: "CHEM", name: "Engineering Chemistry" },
+          { code: "BCE", name: "Basic Civil Engineering" }
+        ];
+      } else if (sem === 3 || sem === 4) {
+        return [
+          { code: "NT", name: "Network Theory" },
+          { code: "EM1", name: "Electrical Machines-I" },
+          { code: "AEC", name: "Analog Electronics Circuits" },
+          { code: "DEC", name: "Digital Electronics" }
+        ];
+      } else if (sem === 5 || sem === 6) {
+        return [
+          { code: "CS", name: "Control Systems" },
+          { code: "PE", name: "Power Electronics" },
+          { code: "EM2", name: "Electrical Machines-II" },
+          { code: "TEM", name: "Transmission & Distribution" }
+        ];
+      } else {
+        return [
+          { code: "PSP", name: "Power System Protection" },
+          { code: "EDD", name: "Electrical Drives" },
+          { code: "SG", name: "Smart Grid Technologies" },
+          { code: "RES", name: "Renewable Energy Sources" }
+        ];
+      }
+    } else if (br.includes('TEL') || br.includes('ETC') || br.includes('ECE')) {
+      if (sem === 1 || sem === 2) {
+        return [
+          { code: "BEE", name: "Basic Electrical Engineering" },
+          { code: "MATH1", name: "Engineering Mathematics-I" },
+          { code: "PHY", name: "Engineering Physics" },
+          { code: "CP", name: "Programming in C" }
+        ];
+      } else if (sem === 3 || sem === 4) {
+        return [
+          { code: "SS", name: "Signals and Systems" },
+          { code: "EDC", name: "Electronic Devices & Circuits" },
+          { code: "NT", name: "Network Theory" },
+          { code: "DEC", name: "Digital Electronics" }
+        ];
+      } else if (sem === 5 || sem === 6) {
+        return [
+          { code: "AC", name: "Analog Communication" },
+          { code: "DSP", name: "Digital Signal Processing" },
+          { code: "CS", name: "Control Systems" },
+          { code: "EMFT", name: "Electromagnetic Fields & Waves" }
+        ];
+      } else {
+        return [
+          { code: "DC", name: "Digital Communication" },
+          { code: "WC", name: "Wireless Communication" },
+          { code: "ES", name: "Embedded Systems" },
+          { code: "MWE", name: "Microwave Engineering" }
+        ];
+      }
+    } else if (br.includes('MECH') || br.includes('ME') || br.includes('AUTO') || br.includes('AE')) {
+      if (sem === 1 || sem === 2) {
+        return [
+          { code: "BEE", name: "Basic Electrical Engineering" },
+          { code: "MATH1", name: "Engineering Mathematics-I" },
+          { code: "PHY", name: "Engineering Physics" },
+          { code: "CP", name: "Programming in C" }
+        ];
+      } else if (sem === 3 || sem === 4) {
+        return [
+          { code: "MOS", name: "Mechanics of Solids" },
+          { code: "TD", name: "Thermodynamics" },
+          { code: "FM", name: "Fluid Mechanics" },
+          { code: "MS", name: "Material Science" }
+        ];
+      } else if (sem === 5 || sem === 6) {
+        return [
+          { code: "DME1", name: "Design of Machine Elements-I" },
+          { code: "HMT", name: "Heat & Mass Transfer" },
+          { code: "DOM", name: "Dynamics of Machines" },
+          { code: "MT", name: "Machining Technology" }
+        ];
+      } else {
+        return [
+          { code: "ICE", name: "Internal Combustion Engines" },
+          { code: "CAD", name: "CAD/CAM Systems" },
+          { code: "AUTO", name: "Automobile Technology" },
+          { code: "RES", name: "Refrigeration & Air Conditioning" }
+        ];
+      }
+    } else {
+      if (sem === 1 || sem === 2) {
+        return [
+          { code: "BME", name: "Basic Mechanical Engineering" },
+          { code: "MATH1", name: "Engineering Mathematics-I" },
+          { code: "CHEM", name: "Engineering Chemistry" },
+          { code: "BCE", name: "Basic Civil Engineering" }
+        ];
+      } else if (sem === 3 || sem === 4) {
+        return [
+          { code: "SM", name: "Strength of Materials" },
+          { code: "SURV", name: "Surveying" },
+          { code: "EG", name: "Engineering Geology" },
+          { code: "FM", name: "Fluid Mechanics" }
+        ];
+      } else if (sem === 5 || sem === 6) {
+        return [
+          { code: "SA1", name: "Structural Analysis-I" },
+          { code: "DCS1", name: "Design of Concrete Structures-I" },
+          { code: "GTE", name: "Geotechnical Engineering" },
+          { code: "EE1", name: "Environmental Engineering-I" }
+        ];
+      } else {
+        return [
+          { code: "DSS", name: "Design of Steel Structures" },
+          { code: "HE", name: "Highway Engineering" },
+          { code: "WRE", name: "Water Resources Engineering" },
+          { code: "CPM", name: "Construction Project Management" }
+        ];
+      }
+    }
+  };
+
   const getSubjectCode = (title) => {
     const mapping = {
       "Design & Analysis of Algorithms": "DAA",
@@ -155,12 +320,17 @@ document.addEventListener('DOMContentLoaded', () => {
       const subHeld = Math.max(0, Math.round(held / 4));
       const subAttended = Math.max(0, Math.round(attended / 4));
       
-      student.subjectAttendance = {
-        DAA: { attended: Math.min(subHeld, Math.round(subAttended * 1.05)), held: subHeld },
-        CD: { attended: Math.min(subHeld, Math.round(subAttended * 0.90)), held: subHeld },
-        SE: { attended: Math.min(subHeld, Math.round(subAttended * 1.02)), held: subHeld },
-        OT: { attended: Math.min(subHeld, Math.round(subAttended * 0.85)), held: subHeld }
-      };
+      const subjects = getSubjectsForBranchAndSemester(student.branch || student.department, student.semester);
+      
+      student.subjectAttendance = {};
+      const multipliers = [1.05, 0.90, 1.02, 0.85];
+      subjects.forEach((sub, idx) => {
+        const mult = multipliers[idx] || 1.0;
+        student.subjectAttendance[sub.code] = {
+          attended: Math.min(subHeld, Math.round(subAttended * mult)),
+          held: subHeld
+        };
+      });
     }
     
     if (!student.attendanceHistory) {
@@ -2391,12 +2561,15 @@ document.addEventListener('DOMContentLoaded', () => {
 
     if (subjectAttendanceList) {
       subjectAttendanceList.innerHTML = '';
-      const subjects = [
-        { code: "DAA", name: "Design and Analysis of Algorithms" },
-        { code: "CD", name: "Compiler Design" },
-        { code: "SE", name: "Software Engineering" },
-        { code: "OT", name: "Optimization Techniques" }
-      ];
+      const subjects = getSubjectsForBranchAndSemester(student.branch || student.department, student.semester);
+
+      // Render core subjects sidebar list dynamically
+      const coreSubList = document.getElementById('portalRegisteredCoreSubjectsList');
+      if (coreSubList) {
+        coreSubList.innerHTML = subjects.map(sub => `
+          <li><i class="fa-solid fa-book" style="color: var(--primary-color); margin-right: 8px;"></i> ${sub.name}</li>
+        `).join('');
+      }
 
       subjects.forEach(sub => {
         const subData = student.subjectAttendance && student.subjectAttendance[sub.code] 
@@ -2450,12 +2623,7 @@ document.addEventListener('DOMContentLoaded', () => {
 
       const selectedDate = dateInput ? dateInput.value : new Date().toISOString().split('T')[0];
 
-      const subjects = [
-        { code: "DAA", name: "Design and Analysis of Algorithms" },
-        { code: "CD", name: "Compiler Design" },
-        { code: "SE", name: "Software Engineering" },
-        { code: "OT", name: "Optimization Techniques" }
-      ];
+      const subjects = getSubjectsForBranchAndSemester(student.branch || student.department, student.semester);
 
       subjects.forEach(sub => {
         const history = student.attendanceHistory && student.attendanceHistory[sub.code]

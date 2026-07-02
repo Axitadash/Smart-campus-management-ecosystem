@@ -597,13 +597,17 @@ router.post('/students', async (req, res) => {
     
     const cleanAttendance = parseInt(attendance) || 85;
     const cleanCgpa = parseFloat(cgpa) || 8.5;
+    let cleanStatus = 'Unplaced';
+    if (status === 'Placed' || status === 'Unplaced' || status === 'In-Progress') {
+      cleanStatus = status;
+    }
 
     if (existing.length > 0) {
       await pool.query(
         `UPDATE students 
-         SET name = ?, email = ?, department = ?, gpa = ?, backlogs = ?, classes_attended = ?, status = ?, online_registered = 1
+         SET name = ?, email = ?, department = ?, gpa = ?, classes_attended = ?, placement_status = ?, online_registered = 1
          WHERE roll_number = ?`,
-        [name, email, branch, cleanCgpa, parseInt(backlogs) || 0, cleanAttendance, status || 'Active', roll]
+        [name, email, branch, cleanCgpa, cleanAttendance, cleanStatus, roll]
       );
       
       await pool.query(
@@ -616,11 +620,11 @@ router.post('/students', async (req, res) => {
       const uploadedDocs = JSON.stringify([{ name: "JEE_Rank_Card.pdf", date: "2026-06-15" }]);
       
       await pool.query(
-        `INSERT INTO students (roll_number, name, department, gpa, academic_year, semester, classes_attended, classes_held, email, password, status, grades, fee_details, uploaded_docs, online_registered) 
+        `INSERT INTO students (roll_number, name, department, gpa, academic_year, semester, classes_attended, classes_held, email, password, placement_status, grades, fee_details, uploaded_docs, online_registered) 
          VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, 1)`,
         [
           roll, name, branch || 'Computer Science', cleanCgpa, '2025-2026', '6',
-          cleanAttendance, 100, email || `${roll.toLowerCase()}@pmec.ac.in`, 'pmec123', status || 'Active',
+          cleanAttendance, 100, email || `${roll.toLowerCase()}@pmec.ac.in`, 'pmec123', cleanStatus,
           grades, feeDetails, uploadedDocs
         ]
       );
@@ -705,7 +709,10 @@ router.post('/admin/register', async (req, res) => {
   try {
     const { username, email, password } = req.body;
     
-    const [existing] = await pool.query('SELECT id FROM users WHERE username = ? OR email = ?', [username, email]);
+    const [existing] = await pool.query(
+      'SELECT id FROM users WHERE username = ? OR (email = ? AND email != "admin123@gmail.com")', 
+      [username, email]
+    );
     if (existing.length > 0) {
       return res.status(400).json({ error: 'Username or Email already registered' });
     }
